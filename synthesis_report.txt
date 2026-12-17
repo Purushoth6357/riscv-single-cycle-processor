@@ -1,0 +1,4067 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2025  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+
+-- Running command `
+read_verilog riscv_single_cycle.v
+hierarchy -top riscv_single_cycle
+proc
+opt
+memory
+opt
+synth -top riscv_single_cycle
+check
+stat
+' --
+
+1. Executing Verilog-2005 frontend: riscv_single_cycle.v
+Parsing Verilog input from `riscv_single_cycle.v' to AST representation.
+Generating RTLIL representation for module `\ProgramCounter'.
+Generating RTLIL representation for module `\PCplus4'.
+Generating RTLIL representation for module `\Instruction_memory'.
+Generating RTLIL representation for module `\Reg_file'.
+Warning: Replacing memory \registers with list of registers. See riscv_single_cycle.v:78
+Generating RTLIL representation for module `\ImmGen'.
+Generating RTLIL representation for module `\Control_unit'.
+Generating RTLIL representation for module `\ALU_unit'.
+Generating RTLIL representation for module `\ALU_Control'.
+Generating RTLIL representation for module `\data_memory'.
+Generating RTLIL representation for module `\mux1'.
+Generating RTLIL representation for module `\mux2'.
+Generating RTLIL representation for module `\mux3'.
+Generating RTLIL representation for module `\and_logic'.
+Generating RTLIL representation for module `\Adder'.
+Generating RTLIL representation for module `\riscv_single_cycle'.
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \riscv_single_cycle
+Used module:     \mux1
+Used module:     \Adder
+Used module:     \mux3
+Used module:     \mux2
+Used module:     \data_memory
+Used module:     \ALU_unit
+Used module:     \ALU_Control
+Used module:     \ImmGen
+Used module:     \Reg_file
+Used module:     \Control_unit
+Used module:     \Instruction_memory
+Used module:     \PCplus4
+Used module:     \ProgramCounter
+
+2.2. Analyzing design hierarchy..
+Top module:  \riscv_single_cycle
+Used module:     \mux1
+Used module:     \Adder
+Used module:     \mux3
+Used module:     \mux2
+Used module:     \data_memory
+Used module:     \ALU_unit
+Used module:     \ALU_Control
+Used module:     \ImmGen
+Used module:     \Reg_file
+Used module:     \Control_unit
+Used module:     \Instruction_memory
+Used module:     \PCplus4
+Used module:     \ProgramCounter
+Removing unused module `\and_logic'.
+Removed 1 unused modules.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `Instruction_memory.$proc$riscv_single_cycle.v:0$7'.
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$riscv_single_cycle.v:310$46 in module data_memory.
+Marked 1 switch rules as full_case in process $proc$riscv_single_cycle.v:264$44 in module ALU_Control.
+Marked 1 switch rules as full_case in process $proc$riscv_single_cycle.v:237$33 in module ALU_unit.
+Marked 1 switch rules as full_case in process $proc$riscv_single_cycle.v:154$32 in module Control_unit.
+Marked 1 switch rules as full_case in process $proc$riscv_single_cycle.v:99$31 in module ImmGen.
+Removed 1 dead cases from process $proc$riscv_single_cycle.v:0$28 in module Reg_file.
+Marked 1 switch rules as full_case in process $proc$riscv_single_cycle.v:0$28 in module Reg_file.
+Removed 1 dead cases from process $proc$riscv_single_cycle.v:0$25 in module Reg_file.
+Marked 1 switch rules as full_case in process $proc$riscv_single_cycle.v:0$25 in module Reg_file.
+Marked 3 switch rules as full_case in process $proc$riscv_single_cycle.v:75$11 in module Reg_file.
+Marked 1 switch rules as full_case in process $proc$riscv_single_cycle.v:16$2 in module ProgramCounter.
+Removed a total of 2 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 1 redundant assignment.
+Promoted 18 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\Reg_file.$proc$riscv_single_cycle.v:75$11'.
+Found async reset \rst_n in `\ProgramCounter.$proc$riscv_single_cycle.v:16$2'.
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~9 debug messages>
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\data_memory.$proc$riscv_single_cycle.v:310$46'.
+     1/3: $1$memwr$\D_mem$riscv_single_cycle.v:312$45_EN[31:0]$54
+     2/3: $1$memwr$\D_mem$riscv_single_cycle.v:312$45_DATA[31:0]$53
+     3/3: $1$memwr$\D_mem$riscv_single_cycle.v:312$45_ADDR[5:0]$52
+Creating decoders for process `\ALU_Control.$proc$riscv_single_cycle.v:264$44'.
+     1/1: $1\Control_out[3:0]
+Creating decoders for process `\ALU_unit.$proc$riscv_single_cycle.v:237$33'.
+     1/1: $1\ALU_result[31:0]
+Creating decoders for process `\Control_unit.$proc$riscv_single_cycle.v:154$32'.
+     1/7: $1\ALUop[1:0]
+     2/7: $1\RegWrite[0:0]
+     3/7: $1\ALUsrc[0:0]
+     4/7: $1\MemWrite[0:0]
+     5/7: $1\memtoreg[0:0]
+     6/7: $1\Memread[0:0]
+     7/7: $1\Branch[0:0]
+Creating decoders for process `\ImmGen.$proc$riscv_single_cycle.v:99$31'.
+     1/1: $1\ImmExt[31:0]
+Creating decoders for process `\Reg_file.$proc$riscv_single_cycle.v:0$28'.
+     1/1: $1$mem2reg_rd$\registers$riscv_single_cycle.v:86$10_DATA[31:0]$30
+Creating decoders for process `\Reg_file.$proc$riscv_single_cycle.v:0$25'.
+     1/1: $1$mem2reg_rd$\registers$riscv_single_cycle.v:85$9_DATA[31:0]$27
+Creating decoders for process `\Reg_file.$proc$riscv_single_cycle.v:75$11'.
+     1/37: $2$mem2reg_wr$\registers$riscv_single_cycle.v:81$8_ADDR[4:0]$19
+     2/37: $2$mem2reg_wr$\registers$riscv_single_cycle.v:81$8_DATA[31:0]$20
+     3/37: $1$mem2reg_wr$\registers$riscv_single_cycle.v:81$8_DATA[31:0]$16
+     4/37: $1$mem2reg_wr$\registers$riscv_single_cycle.v:81$8_ADDR[4:0]$15
+     5/37: $1\k[31:0]
+     6/37: $0\registers[31][31:0]
+     7/37: $0\registers[30][31:0]
+     8/37: $0\registers[29][31:0]
+     9/37: $0\registers[28][31:0]
+    10/37: $0\registers[27][31:0]
+    11/37: $0\registers[26][31:0]
+    12/37: $0\registers[25][31:0]
+    13/37: $0\registers[24][31:0]
+    14/37: $0\registers[23][31:0]
+    15/37: $0\registers[22][31:0]
+    16/37: $0\registers[21][31:0]
+    17/37: $0\registers[20][31:0]
+    18/37: $0\registers[19][31:0]
+    19/37: $0\registers[18][31:0]
+    20/37: $0\registers[17][31:0]
+    21/37: $0\registers[16][31:0]
+    22/37: $0\registers[15][31:0]
+    23/37: $0\registers[14][31:0]
+    24/37: $0\registers[13][31:0]
+    25/37: $0\registers[12][31:0]
+    26/37: $0\registers[11][31:0]
+    27/37: $0\registers[10][31:0]
+    28/37: $0\registers[9][31:0]
+    29/37: $0\registers[8][31:0]
+    30/37: $0\registers[7][31:0]
+    31/37: $0\registers[6][31:0]
+    32/37: $0\registers[5][31:0]
+    33/37: $0\registers[4][31:0]
+    34/37: $0\registers[3][31:0]
+    35/37: $0\registers[2][31:0]
+    36/37: $0\registers[1][31:0]
+    37/37: $0\registers[0][31:0]
+Creating decoders for process `\ProgramCounter.$proc$riscv_single_cycle.v:16$2'.
+     1/1: $0\PC_out[31:0]
+
+3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\ALU_Control.\Control_out' from process `\ALU_Control.$proc$riscv_single_cycle.v:264$44'.
+No latch inferred for signal `\ALU_unit.\ALU_result' from process `\ALU_unit.$proc$riscv_single_cycle.v:237$33'.
+No latch inferred for signal `\Control_unit.\RegWrite' from process `\Control_unit.$proc$riscv_single_cycle.v:154$32'.
+No latch inferred for signal `\Control_unit.\Branch' from process `\Control_unit.$proc$riscv_single_cycle.v:154$32'.
+No latch inferred for signal `\Control_unit.\Memread' from process `\Control_unit.$proc$riscv_single_cycle.v:154$32'.
+No latch inferred for signal `\Control_unit.\memtoreg' from process `\Control_unit.$proc$riscv_single_cycle.v:154$32'.
+No latch inferred for signal `\Control_unit.\ALUop' from process `\Control_unit.$proc$riscv_single_cycle.v:154$32'.
+No latch inferred for signal `\Control_unit.\MemWrite' from process `\Control_unit.$proc$riscv_single_cycle.v:154$32'.
+No latch inferred for signal `\Control_unit.\ALUsrc' from process `\Control_unit.$proc$riscv_single_cycle.v:154$32'.
+No latch inferred for signal `\ImmGen.\ImmExt' from process `\ImmGen.$proc$riscv_single_cycle.v:99$31'.
+No latch inferred for signal `\Reg_file.$mem2reg_rd$\registers$riscv_single_cycle.v:86$10_DATA' from process `\Reg_file.$proc$riscv_single_cycle.v:0$28'.
+No latch inferred for signal `\Reg_file.$mem2reg_rd$\registers$riscv_single_cycle.v:85$9_DATA' from process `\Reg_file.$proc$riscv_single_cycle.v:0$25'.
+
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\data_memory.$memwr$\D_mem$riscv_single_cycle.v:312$45_ADDR' using process `\data_memory.$proc$riscv_single_cycle.v:310$46'.
+  created $dff cell `$procdff$899' with positive edge clock.
+Creating register for signal `\data_memory.$memwr$\D_mem$riscv_single_cycle.v:312$45_DATA' using process `\data_memory.$proc$riscv_single_cycle.v:310$46'.
+  created $dff cell `$procdff$900' with positive edge clock.
+Creating register for signal `\data_memory.$memwr$\D_mem$riscv_single_cycle.v:312$45_EN' using process `\data_memory.$proc$riscv_single_cycle.v:310$46'.
+  created $dff cell `$procdff$901' with positive edge clock.
+Creating register for signal `\Reg_file.\k' using process `\Reg_file.$proc$riscv_single_cycle.v:75$11'.
+  created $adff cell `$procdff$906' with positive edge clock and positive level reset.
+Creating register for signal `\Reg_file.\registers[0]' using process `\Reg_file.$proc$riscv_single_cycle.v:75$11'.
+  created $adff cell `$procdff$911' with positive edge clock and positive level reset.
+Creating register for signal `\Reg_file.\registers[1]' using process `\Reg_file.$proc$riscv_single_cycle.v:75$11'.
+  created $adff cell `$procdff$916' with positive edge clock and positive level reset.
+Creating register for signal `\Reg_file.\registers[2]' using process `\Reg_file.$proc$riscv_single_cycle.v:75$11'.
+  created $adff cell `$procdff$921' with positive edge clock and positive level reset.
+Creating register for signal `\Reg_file.\registers[3]' using process `\Reg_file.$proc$riscv_single_cycle.v:75$11'.
+  created $adff cell `$procdff$926' with positive edge clock and positive level reset.
+Creating register for signal `\Reg_file.\registers[4]' using process `\Reg_file.$proc$riscv_single_cycle.v:75$11'.
+  created $adff cell `$procdff$931' with positive edge clock and positive level reset.
+Creating register for signal `\Reg_file.\registers[5]' using process `\Reg_file.$proc$riscv_single_cycle.v:75$11'.
+  created $adff cell `$procdff$936' with positive edge clock and positive level reset.
+Creating register for signal `\Reg_file.\registers[6]' using process `\Reg_file.$proc$riscv_single_cycle.v:75$11'.
+  created $adff cell `$procdff$941' with positive edge clock and positive level reset.
+Creating register for signal `\Reg_file.\registers[7]' using process `\Reg_file.$proc$riscv_single_cycle.v:75$11'.
+  created $adff cell `$procdff$946' with positive edge clock and positive level reset.
+Creating register for signal `\Reg_file.\registers[8]' using process `\Reg_file.$proc$riscv_single_cycle.v:75$11'.
+  created $adff cell `$procdff$951' with positive edge clock and positive level reset.
+Creating register for signal `\Reg_file.\registers[9]' using process `\Reg_file.$proc$riscv_single_cycle.v:75$11'.
+  created $adff cell `$procdff$956' with positive edge clock and positive level reset.
+Creating register for signal `\Reg_file.\registers[10]' using process `\Reg_file.$proc$riscv_single_cycle.v:75$11'.
+  created $adff cell `$procdff$961' with positive edge clock and positive level reset.
+Creating register for signal `\Reg_file.\registers[11]' using process `\Reg_file.$proc$riscv_single_cycle.v:75$11'.
+  created $adff cell `$procdff$966' with positive edge clock and positive level reset.
+Creating register for signal `\Reg_file.\registers[12]' using process `\Reg_file.$proc$riscv_single_cycle.v:75$11'.
+  created $adff cell `$procdff$971' with positive edge clock and positive level reset.
+Creating register for signal `\Reg_file.\registers[13]' using process `\Reg_file.$proc$riscv_single_cycle.v:75$11'.
+  created $adff cell `$procdff$976' with positive edge clock and positive level reset.
+Creating register for signal `\Reg_file.\registers[14]' using process `\Reg_file.$proc$riscv_single_cycle.v:75$11'.
+  created $adff cell `$procdff$981' with positive edge clock and positive level reset.
+Creating register for signal `\Reg_file.\registers[15]' using process `\Reg_file.$proc$riscv_single_cycle.v:75$11'.
+  created $adff cell `$procdff$986' with positive edge clock and positive level reset.
+Creating register for signal `\Reg_file.\registers[16]' using process `\Reg_file.$proc$riscv_single_cycle.v:75$11'.
+  created $adff cell `$procdff$991' with positive edge clock and positive level reset.
+Creating register for signal `\Reg_file.\registers[17]' using process `\Reg_file.$proc$riscv_single_cycle.v:75$11'.
+  created $adff cell `$procdff$996' with positive edge clock and positive level reset.
+Creating register for signal `\Reg_file.\registers[18]' using process `\Reg_file.$proc$riscv_single_cycle.v:75$11'.
+  created $adff cell `$procdff$1001' with positive edge clock and positive level reset.
+Creating register for signal `\Reg_file.\registers[19]' using process `\Reg_file.$proc$riscv_single_cycle.v:75$11'.
+  created $adff cell `$procdff$1006' with positive edge clock and positive level reset.
+Creating register for signal `\Reg_file.\registers[20]' using process `\Reg_file.$proc$riscv_single_cycle.v:75$11'.
+  created $adff cell `$procdff$1011' with positive edge clock and positive level reset.
+Creating register for signal `\Reg_file.\registers[21]' using process `\Reg_file.$proc$riscv_single_cycle.v:75$11'.
+  created $adff cell `$procdff$1016' with positive edge clock and positive level reset.
+Creating register for signal `\Reg_file.\registers[22]' using process `\Reg_file.$proc$riscv_single_cycle.v:75$11'.
+  created $adff cell `$procdff$1021' with positive edge clock and positive level reset.
+Creating register for signal `\Reg_file.\registers[23]' using process `\Reg_file.$proc$riscv_single_cycle.v:75$11'.
+  created $adff cell `$procdff$1026' with positive edge clock and positive level reset.
+Creating register for signal `\Reg_file.\registers[24]' using process `\Reg_file.$proc$riscv_single_cycle.v:75$11'.
+  created $adff cell `$procdff$1031' with positive edge clock and positive level reset.
+Creating register for signal `\Reg_file.\registers[25]' using process `\Reg_file.$proc$riscv_single_cycle.v:75$11'.
+  created $adff cell `$procdff$1036' with positive edge clock and positive level reset.
+Creating register for signal `\Reg_file.\registers[26]' using process `\Reg_file.$proc$riscv_single_cycle.v:75$11'.
+  created $adff cell `$procdff$1041' with positive edge clock and positive level reset.
+Creating register for signal `\Reg_file.\registers[27]' using process `\Reg_file.$proc$riscv_single_cycle.v:75$11'.
+  created $adff cell `$procdff$1046' with positive edge clock and positive level reset.
+Creating register for signal `\Reg_file.\registers[28]' using process `\Reg_file.$proc$riscv_single_cycle.v:75$11'.
+  created $adff cell `$procdff$1051' with positive edge clock and positive level reset.
+Creating register for signal `\Reg_file.\registers[29]' using process `\Reg_file.$proc$riscv_single_cycle.v:75$11'.
+  created $adff cell `$procdff$1056' with positive edge clock and positive level reset.
+Creating register for signal `\Reg_file.\registers[30]' using process `\Reg_file.$proc$riscv_single_cycle.v:75$11'.
+  created $adff cell `$procdff$1061' with positive edge clock and positive level reset.
+Creating register for signal `\Reg_file.\registers[31]' using process `\Reg_file.$proc$riscv_single_cycle.v:75$11'.
+  created $adff cell `$procdff$1066' with positive edge clock and positive level reset.
+Creating register for signal `\Reg_file.$mem2reg_wr$\registers$riscv_single_cycle.v:81$8_ADDR' using process `\Reg_file.$proc$riscv_single_cycle.v:75$11'.
+  created $adff cell `$procdff$1071' with positive edge clock and positive level reset.
+Creating register for signal `\Reg_file.$mem2reg_wr$\registers$riscv_single_cycle.v:81$8_DATA' using process `\Reg_file.$proc$riscv_single_cycle.v:75$11'.
+  created $adff cell `$procdff$1076' with positive edge clock and positive level reset.
+Creating register for signal `\ProgramCounter.\PC_out' using process `\ProgramCounter.$proc$riscv_single_cycle.v:16$2'.
+  created $adff cell `$procdff$1081' with positive edge clock and positive level reset.
+
+3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\data_memory.$proc$riscv_single_cycle.v:310$46'.
+Removing empty process `data_memory.$proc$riscv_single_cycle.v:310$46'.
+Found and cleaned up 1 empty switch in `\ALU_Control.$proc$riscv_single_cycle.v:264$44'.
+Removing empty process `ALU_Control.$proc$riscv_single_cycle.v:264$44'.
+Found and cleaned up 1 empty switch in `\ALU_unit.$proc$riscv_single_cycle.v:237$33'.
+Removing empty process `ALU_unit.$proc$riscv_single_cycle.v:237$33'.
+Found and cleaned up 1 empty switch in `\Control_unit.$proc$riscv_single_cycle.v:154$32'.
+Removing empty process `Control_unit.$proc$riscv_single_cycle.v:154$32'.
+Found and cleaned up 1 empty switch in `\ImmGen.$proc$riscv_single_cycle.v:99$31'.
+Removing empty process `ImmGen.$proc$riscv_single_cycle.v:99$31'.
+Found and cleaned up 1 empty switch in `\Reg_file.$proc$riscv_single_cycle.v:0$28'.
+Removing empty process `Reg_file.$proc$riscv_single_cycle.v:0$28'.
+Found and cleaned up 1 empty switch in `\Reg_file.$proc$riscv_single_cycle.v:0$25'.
+Removing empty process `Reg_file.$proc$riscv_single_cycle.v:0$25'.
+Found and cleaned up 2 empty switches in `\Reg_file.$proc$riscv_single_cycle.v:75$11'.
+Removing empty process `Reg_file.$proc$riscv_single_cycle.v:75$11'.
+Removing empty process `ProgramCounter.$proc$riscv_single_cycle.v:16$2'.
+Cleaned up 9 empty switches.
+
+3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module Adder.
+Optimizing module riscv_single_cycle.
+<suppressed ~2 debug messages>
+Optimizing module mux3.
+<suppressed ~2 debug messages>
+Optimizing module mux2.
+<suppressed ~2 debug messages>
+Optimizing module mux1.
+<suppressed ~2 debug messages>
+Optimizing module data_memory.
+<suppressed ~2 debug messages>
+Optimizing module ALU_Control.
+Optimizing module ALU_unit.
+<suppressed ~2 debug messages>
+Optimizing module Control_unit.
+Optimizing module ImmGen.
+Optimizing module Reg_file.
+<suppressed ~76 debug messages>
+Optimizing module Instruction_memory.
+Optimizing module PCplus4.
+Optimizing module ProgramCounter.
+<suppressed ~2 debug messages>
+
+4. Executing OPT pass (performing simple optimizations).
+
+4.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module Adder.
+Optimizing module riscv_single_cycle.
+Optimizing module mux3.
+Optimizing module mux2.
+Optimizing module mux1.
+Optimizing module data_memory.
+Optimizing module ALU_Control.
+Optimizing module ALU_unit.
+Optimizing module Control_unit.
+Optimizing module ImmGen.
+Optimizing module Reg_file.
+Optimizing module Instruction_memory.
+Optimizing module PCplus4.
+Optimizing module ProgramCounter.
+
+4.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\Adder'.
+Finding identical cells in module `\riscv_single_cycle'.
+<suppressed ~3 debug messages>
+Finding identical cells in module `\mux3'.
+Finding identical cells in module `\mux2'.
+Finding identical cells in module `\mux1'.
+Finding identical cells in module `\data_memory'.
+<suppressed ~3 debug messages>
+Finding identical cells in module `\ALU_Control'.
+Finding identical cells in module `\ALU_unit'.
+Finding identical cells in module `\Control_unit'.
+<suppressed ~24 debug messages>
+Finding identical cells in module `\ImmGen'.
+Finding identical cells in module `\Reg_file'.
+<suppressed ~108 debug messages>
+Finding identical cells in module `\Instruction_memory'.
+Finding identical cells in module `\PCplus4'.
+Finding identical cells in module `\ProgramCounter'.
+Removed a total of 46 cells.
+
+4.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \Adder..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \riscv_single_cycle..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \mux3..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \mux2..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \mux1..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \data_memory..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \ALU_Control..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \ALU_unit..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \Control_unit..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \ImmGen..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \Reg_file..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$241.
+    dead port 2/2 on $mux $procmux$241.
+    dead port 1/2 on $mux $procmux$238.
+    dead port 2/2 on $mux $procmux$238.
+    dead port 32/33 on $pmux $procmux$204.
+    dead port 32/33 on $pmux $procmux$171.
+Running muxtree optimizer on module \Instruction_memory..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \PCplus4..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \ProgramCounter..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 6 multiplexer ports.
+<suppressed ~53 debug messages>
+
+4.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \Adder.
+  Optimizing cells in module \riscv_single_cycle.
+  Optimizing cells in module \mux3.
+  Optimizing cells in module \mux2.
+  Optimizing cells in module \mux1.
+  Optimizing cells in module \data_memory.
+    Consolidated identical input bits for $mux cell $procmux$88:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$88_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$88_Y [0]
+      New connections: $procmux$88_Y [31:1] = { $procmux$88_Y [0] $procmux$88_Y [0] $procmux$88_Y [0] $procmux$88_Y [0] $procmux$88_Y [0] $procmux$88_Y [0] $procmux$88_Y [0] $procmux$88_Y [0] $procmux$88_Y [0] $procmux$88_Y [0] $procmux$88_Y [0] $procmux$88_Y [0] $procmux$88_Y [0] $procmux$88_Y [0] $procmux$88_Y [0] $procmux$88_Y [0] $procmux$88_Y [0] $procmux$88_Y [0] $procmux$88_Y [0] $procmux$88_Y [0] $procmux$88_Y [0] $procmux$88_Y [0] $procmux$88_Y [0] $procmux$88_Y [0] $procmux$88_Y [0] $procmux$88_Y [0] $procmux$88_Y [0] $procmux$88_Y [0] $procmux$88_Y [0] $procmux$88_Y [0] $procmux$88_Y [0] }
+  Optimizing cells in module \data_memory.
+  Optimizing cells in module \ALU_Control.
+    New ctrl vector for $pmux cell $procmux$97: { $procmux$106_CMP $procmux$105_CMP $auto$opt_reduce.cc:137:opt_pmux$1090 $auto$opt_reduce.cc:137:opt_pmux$1088 $auto$opt_reduce.cc:137:opt_pmux$1086 $auto$opt_reduce.cc:137:opt_pmux$1084 }
+  Optimizing cells in module \ALU_Control.
+  Optimizing cells in module \ALU_unit.
+  Optimizing cells in module \Control_unit.
+    New ctrl vector for $pmux cell $procmux$136: $auto$opt_reduce.cc:137:opt_pmux$1092
+    New ctrl vector for $pmux cell $procmux$126: $auto$opt_reduce.cc:137:opt_pmux$1094
+  Optimizing cells in module \Control_unit.
+  Optimizing cells in module \ImmGen.
+  Optimizing cells in module \Reg_file.
+  Optimizing cells in module \Instruction_memory.
+  Optimizing cells in module \PCplus4.
+  Optimizing cells in module \ProgramCounter.
+Performed a total of 4 changes.
+
+4.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\Adder'.
+Finding identical cells in module `\riscv_single_cycle'.
+Finding identical cells in module `\mux3'.
+Finding identical cells in module `\mux2'.
+Finding identical cells in module `\mux1'.
+Finding identical cells in module `\data_memory'.
+Finding identical cells in module `\ALU_Control'.
+Finding identical cells in module `\ALU_unit'.
+Finding identical cells in module `\Control_unit'.
+<suppressed ~3 debug messages>
+Finding identical cells in module `\ImmGen'.
+Finding identical cells in module `\Reg_file'.
+Finding identical cells in module `\Instruction_memory'.
+Finding identical cells in module `\PCplus4'.
+Finding identical cells in module `\ProgramCounter'.
+Removed a total of 1 cells.
+
+4.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$991 ($adff) from module Reg_file (D = \write_data, Q = \registers[16]).
+Adding EN signal on $procdff$961 ($adff) from module Reg_file (D = \write_data, Q = \registers[10]).
+Adding EN signal on $procdff$956 ($adff) from module Reg_file (D = \write_data, Q = \registers[9]).
+Adding EN signal on $procdff$1006 ($adff) from module Reg_file (D = \write_data, Q = \registers[19]).
+Adding EN signal on $procdff$1016 ($adff) from module Reg_file (D = \write_data, Q = \registers[21]).
+Handling D = Q on $procdff$906 ($adff) from module Reg_file (removing D path).
+Adding EN signal on $procdff$1056 ($adff) from module Reg_file (D = \write_data, Q = \registers[29]).
+Adding EN signal on $procdff$966 ($adff) from module Reg_file (D = \write_data, Q = \registers[11]).
+Adding EN signal on $procdff$911 ($adff) from module Reg_file (D = \write_data, Q = \registers[0]).
+Adding EN signal on $procdff$1046 ($adff) from module Reg_file (D = \write_data, Q = \registers[27]).
+Adding EN signal on $procdff$1026 ($adff) from module Reg_file (D = \write_data, Q = \registers[23]).
+Adding EN signal on $procdff$916 ($adff) from module Reg_file (D = \write_data, Q = \registers[1]).
+Adding EN signal on $procdff$971 ($adff) from module Reg_file (D = \write_data, Q = \registers[12]).
+Adding EN signal on $procdff$921 ($adff) from module Reg_file (D = \write_data, Q = \registers[2]).
+Adding EN signal on $procdff$996 ($adff) from module Reg_file (D = \write_data, Q = \registers[17]).
+Adding EN signal on $procdff$1021 ($adff) from module Reg_file (D = \write_data, Q = \registers[22]).
+Adding EN signal on $procdff$926 ($adff) from module Reg_file (D = \write_data, Q = \registers[3]).
+Adding EN signal on $procdff$1041 ($adff) from module Reg_file (D = \write_data, Q = \registers[26]).
+Adding EN signal on $procdff$976 ($adff) from module Reg_file (D = \write_data, Q = \registers[13]).
+Adding EN signal on $procdff$931 ($adff) from module Reg_file (D = \write_data, Q = \registers[4]).
+Adding EN signal on $procdff$1011 ($adff) from module Reg_file (D = \write_data, Q = \registers[20]).
+Adding EN signal on $procdff$1066 ($adff) from module Reg_file (D = \write_data, Q = \registers[31]).
+Adding EN signal on $procdff$936 ($adff) from module Reg_file (D = \write_data, Q = \registers[5]).
+Adding EN signal on $procdff$1051 ($adff) from module Reg_file (D = \write_data, Q = \registers[28]).
+Adding EN signal on $procdff$981 ($adff) from module Reg_file (D = \write_data, Q = \registers[14]).
+Adding EN signal on $procdff$941 ($adff) from module Reg_file (D = \write_data, Q = \registers[6]).
+Adding EN signal on $procdff$1001 ($adff) from module Reg_file (D = \write_data, Q = \registers[18]).
+Adding EN signal on $procdff$946 ($adff) from module Reg_file (D = \write_data, Q = \registers[7]).
+Adding EN signal on $procdff$986 ($adff) from module Reg_file (D = \write_data, Q = \registers[15]).
+Adding EN signal on $procdff$1061 ($adff) from module Reg_file (D = \write_data, Q = \registers[30]).
+Adding EN signal on $procdff$951 ($adff) from module Reg_file (D = \write_data, Q = \registers[8]).
+Adding EN signal on $procdff$1031 ($adff) from module Reg_file (D = \write_data, Q = \registers[24]).
+Adding EN signal on $procdff$1036 ($adff) from module Reg_file (D = \write_data, Q = \registers[25]).
+Setting constant 0-bit at position 0 on $procdff$906 ($dlatch) from module Reg_file.
+Setting constant 0-bit at position 1 on $procdff$906 ($dlatch) from module Reg_file.
+Setting constant 0-bit at position 2 on $procdff$906 ($dlatch) from module Reg_file.
+Setting constant 0-bit at position 3 on $procdff$906 ($dlatch) from module Reg_file.
+Setting constant 0-bit at position 4 on $procdff$906 ($dlatch) from module Reg_file.
+Setting constant 1-bit at position 5 on $procdff$906 ($dlatch) from module Reg_file.
+Setting constant 0-bit at position 6 on $procdff$906 ($dlatch) from module Reg_file.
+Setting constant 0-bit at position 7 on $procdff$906 ($dlatch) from module Reg_file.
+Setting constant 0-bit at position 8 on $procdff$906 ($dlatch) from module Reg_file.
+Setting constant 0-bit at position 9 on $procdff$906 ($dlatch) from module Reg_file.
+Setting constant 0-bit at position 10 on $procdff$906 ($dlatch) from module Reg_file.
+Setting constant 0-bit at position 11 on $procdff$906 ($dlatch) from module Reg_file.
+Setting constant 0-bit at position 12 on $procdff$906 ($dlatch) from module Reg_file.
+Setting constant 0-bit at position 13 on $procdff$906 ($dlatch) from module Reg_file.
+Setting constant 0-bit at position 14 on $procdff$906 ($dlatch) from module Reg_file.
+Setting constant 0-bit at position 15 on $procdff$906 ($dlatch) from module Reg_file.
+Setting constant 0-bit at position 16 on $procdff$906 ($dlatch) from module Reg_file.
+Setting constant 0-bit at position 17 on $procdff$906 ($dlatch) from module Reg_file.
+Setting constant 0-bit at position 18 on $procdff$906 ($dlatch) from module Reg_file.
+Setting constant 0-bit at position 19 on $procdff$906 ($dlatch) from module Reg_file.
+Setting constant 0-bit at position 20 on $procdff$906 ($dlatch) from module Reg_file.
+Setting constant 0-bit at position 21 on $procdff$906 ($dlatch) from module Reg_file.
+Setting constant 0-bit at position 22 on $procdff$906 ($dlatch) from module Reg_file.
+Setting constant 0-bit at position 23 on $procdff$906 ($dlatch) from module Reg_file.
+Setting constant 0-bit at position 24 on $procdff$906 ($dlatch) from module Reg_file.
+Setting constant 0-bit at position 25 on $procdff$906 ($dlatch) from module Reg_file.
+Setting constant 0-bit at position 26 on $procdff$906 ($dlatch) from module Reg_file.
+Setting constant 0-bit at position 27 on $procdff$906 ($dlatch) from module Reg_file.
+Setting constant 0-bit at position 28 on $procdff$906 ($dlatch) from module Reg_file.
+Setting constant 0-bit at position 29 on $procdff$906 ($dlatch) from module Reg_file.
+Setting constant 0-bit at position 30 on $procdff$906 ($dlatch) from module Reg_file.
+Setting constant 0-bit at position 31 on $procdff$906 ($dlatch) from module Reg_file.
+Setting constant 1-bit at position 0 on $procdff$1071 ($adff) from module Reg_file.
+Setting constant 1-bit at position 1 on $procdff$1071 ($adff) from module Reg_file.
+Setting constant 1-bit at position 2 on $procdff$1071 ($adff) from module Reg_file.
+Setting constant 1-bit at position 3 on $procdff$1071 ($adff) from module Reg_file.
+Setting constant 1-bit at position 4 on $procdff$1071 ($adff) from module Reg_file.
+Setting constant 1-bit at position 0 on $procdff$1076 ($adff) from module Reg_file.
+Setting constant 1-bit at position 1 on $procdff$1076 ($adff) from module Reg_file.
+Setting constant 1-bit at position 2 on $procdff$1076 ($adff) from module Reg_file.
+Setting constant 1-bit at position 3 on $procdff$1076 ($adff) from module Reg_file.
+Setting constant 1-bit at position 4 on $procdff$1076 ($adff) from module Reg_file.
+Setting constant 1-bit at position 5 on $procdff$1076 ($adff) from module Reg_file.
+Setting constant 1-bit at position 6 on $procdff$1076 ($adff) from module Reg_file.
+Setting constant 1-bit at position 7 on $procdff$1076 ($adff) from module Reg_file.
+Setting constant 1-bit at position 8 on $procdff$1076 ($adff) from module Reg_file.
+Setting constant 1-bit at position 9 on $procdff$1076 ($adff) from module Reg_file.
+Setting constant 1-bit at position 10 on $procdff$1076 ($adff) from module Reg_file.
+Setting constant 1-bit at position 11 on $procdff$1076 ($adff) from module Reg_file.
+Setting constant 1-bit at position 12 on $procdff$1076 ($adff) from module Reg_file.
+Setting constant 1-bit at position 13 on $procdff$1076 ($adff) from module Reg_file.
+Setting constant 1-bit at position 14 on $procdff$1076 ($adff) from module Reg_file.
+Setting constant 1-bit at position 15 on $procdff$1076 ($adff) from module Reg_file.
+Setting constant 1-bit at position 16 on $procdff$1076 ($adff) from module Reg_file.
+Setting constant 1-bit at position 17 on $procdff$1076 ($adff) from module Reg_file.
+Setting constant 1-bit at position 18 on $procdff$1076 ($adff) from module Reg_file.
+Setting constant 1-bit at position 19 on $procdff$1076 ($adff) from module Reg_file.
+Setting constant 1-bit at position 20 on $procdff$1076 ($adff) from module Reg_file.
+Setting constant 1-bit at position 21 on $procdff$1076 ($adff) from module Reg_file.
+Setting constant 1-bit at position 22 on $procdff$1076 ($adff) from module Reg_file.
+Setting constant 1-bit at position 23 on $procdff$1076 ($adff) from module Reg_file.
+Setting constant 1-bit at position 24 on $procdff$1076 ($adff) from module Reg_file.
+Setting constant 1-bit at position 25 on $procdff$1076 ($adff) from module Reg_file.
+Setting constant 1-bit at position 26 on $procdff$1076 ($adff) from module Reg_file.
+Setting constant 1-bit at position 27 on $procdff$1076 ($adff) from module Reg_file.
+Setting constant 1-bit at position 28 on $procdff$1076 ($adff) from module Reg_file.
+Setting constant 1-bit at position 29 on $procdff$1076 ($adff) from module Reg_file.
+Setting constant 1-bit at position 30 on $procdff$1076 ($adff) from module Reg_file.
+Setting constant 1-bit at position 31 on $procdff$1076 ($adff) from module Reg_file.
+
+4.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \Adder..
+Finding unused cells or wires in module \riscv_single_cycle..
+Finding unused cells or wires in module \mux3..
+Finding unused cells or wires in module \mux2..
+Finding unused cells or wires in module \mux1..
+Finding unused cells or wires in module \data_memory..
+Finding unused cells or wires in module \ALU_Control..
+Finding unused cells or wires in module \ALU_unit..
+Finding unused cells or wires in module \Control_unit..
+Finding unused cells or wires in module \ImmGen..
+Finding unused cells or wires in module \Reg_file..
+Finding unused cells or wires in module \Instruction_memory..
+Finding unused cells or wires in module \PCplus4..
+Finding unused cells or wires in module \ProgramCounter..
+Removed 77 unused cells and 302 unused wires.
+<suppressed ~92 debug messages>
+
+4.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ALU_Control.
+Optimizing module ALU_unit.
+Optimizing module Adder.
+Optimizing module Control_unit.
+Optimizing module ImmGen.
+Optimizing module Instruction_memory.
+Optimizing module PCplus4.
+Optimizing module ProgramCounter.
+Optimizing module Reg_file.
+Optimizing module data_memory.
+Optimizing module mux1.
+Optimizing module mux2.
+Optimizing module mux3.
+Optimizing module riscv_single_cycle.
+
+4.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ALU_Control..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \ALU_unit..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \Adder..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \Control_unit..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \ImmGen..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \Instruction_memory..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \PCplus4..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \ProgramCounter..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \Reg_file..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \data_memory..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \mux1..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \mux2..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \mux3..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \riscv_single_cycle..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~20 debug messages>
+
+4.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ALU_Control.
+  Optimizing cells in module \ALU_unit.
+  Optimizing cells in module \Adder.
+  Optimizing cells in module \Control_unit.
+  Optimizing cells in module \ImmGen.
+  Optimizing cells in module \Instruction_memory.
+  Optimizing cells in module \PCplus4.
+  Optimizing cells in module \ProgramCounter.
+  Optimizing cells in module \Reg_file.
+  Optimizing cells in module \data_memory.
+  Optimizing cells in module \mux1.
+  Optimizing cells in module \mux2.
+  Optimizing cells in module \mux3.
+  Optimizing cells in module \riscv_single_cycle.
+Performed a total of 0 changes.
+
+4.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ALU_Control'.
+Finding identical cells in module `\ALU_unit'.
+Finding identical cells in module `\Adder'.
+Finding identical cells in module `\Control_unit'.
+Finding identical cells in module `\ImmGen'.
+Finding identical cells in module `\Instruction_memory'.
+Finding identical cells in module `\PCplus4'.
+Finding identical cells in module `\ProgramCounter'.
+Finding identical cells in module `\Reg_file'.
+Finding identical cells in module `\data_memory'.
+Finding identical cells in module `\mux1'.
+Finding identical cells in module `\mux2'.
+Finding identical cells in module `\mux3'.
+Finding identical cells in module `\riscv_single_cycle'.
+Removed a total of 0 cells.
+
+4.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ALU_Control..
+Finding unused cells or wires in module \ALU_unit..
+Finding unused cells or wires in module \Adder..
+Finding unused cells or wires in module \Control_unit..
+Finding unused cells or wires in module \ImmGen..
+Finding unused cells or wires in module \Instruction_memory..
+Finding unused cells or wires in module \PCplus4..
+Finding unused cells or wires in module \ProgramCounter..
+Finding unused cells or wires in module \Reg_file..
+Finding unused cells or wires in module \data_memory..
+Finding unused cells or wires in module \mux1..
+Finding unused cells or wires in module \mux2..
+Finding unused cells or wires in module \mux3..
+Finding unused cells or wires in module \riscv_single_cycle..
+
+4.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ALU_Control.
+Optimizing module ALU_unit.
+Optimizing module Adder.
+Optimizing module Control_unit.
+Optimizing module ImmGen.
+Optimizing module Instruction_memory.
+Optimizing module PCplus4.
+Optimizing module ProgramCounter.
+Optimizing module Reg_file.
+Optimizing module data_memory.
+Optimizing module mux1.
+Optimizing module mux2.
+Optimizing module mux3.
+Optimizing module riscv_single_cycle.
+
+4.16. Finished OPT passes. (There is nothing left to do.)
+
+5. Executing MEMORY pass.
+
+5.1. Executing OPT_MEM pass (optimize memories).
+Instruction_memory.I_mem: removing const-1 lane 0
+Instruction_memory.I_mem: removing const-1 lane 1
+Instruction_memory.I_mem: removing const-0 lane 2
+Instruction_memory.I_mem: removing const-0 lane 3
+Instruction_memory.I_mem: removing const-0 lane 6
+Instruction_memory.I_mem: removing const-0 lane 10
+Instruction_memory.I_mem: removing const-0 lane 11
+Instruction_memory.I_mem: removing const-0 lane 12
+Instruction_memory.I_mem: removing const-0 lane 14
+Instruction_memory.I_mem: removing const-0 lane 17
+Instruction_memory.I_mem: removing const-0 lane 18
+Instruction_memory.I_mem: removing const-0 lane 19
+Instruction_memory.I_mem: removing const-0 lane 25
+Instruction_memory.I_mem: removing const-0 lane 26
+Instruction_memory.I_mem: removing const-0 lane 27
+Instruction_memory.I_mem: removing const-0 lane 28
+Instruction_memory.I_mem: removing const-0 lane 29
+Instruction_memory.I_mem: removing const-0 lane 31
+Performed a total of 1 transformations.
+
+5.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+5.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+  Analyzing data_memory.D_mem write port 0.
+
+5.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+5.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+Checking read port `\I_mem'[0] in module `\Instruction_memory': no output FF found.
+Checking read port address `\I_mem'[0] in module `\Instruction_memory': no address FF found.
+Checking read port `\D_mem'[0] in module `\data_memory': no output FF found.
+Checking read port address `\D_mem'[0] in module `\data_memory': no address FF found.
+
+5.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ALU_Control..
+Finding unused cells or wires in module \ALU_unit..
+Finding unused cells or wires in module \Adder..
+Finding unused cells or wires in module \Control_unit..
+Finding unused cells or wires in module \ImmGen..
+Finding unused cells or wires in module \Instruction_memory..
+Finding unused cells or wires in module \PCplus4..
+Finding unused cells or wires in module \ProgramCounter..
+Finding unused cells or wires in module \Reg_file..
+Finding unused cells or wires in module \data_memory..
+Finding unused cells or wires in module \mux1..
+Finding unused cells or wires in module \mux2..
+Finding unused cells or wires in module \mux3..
+Finding unused cells or wires in module \riscv_single_cycle..
+
+5.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+5.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+5.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ALU_Control..
+Finding unused cells or wires in module \ALU_unit..
+Finding unused cells or wires in module \Adder..
+Finding unused cells or wires in module \Control_unit..
+Finding unused cells or wires in module \ImmGen..
+Finding unused cells or wires in module \Instruction_memory..
+Finding unused cells or wires in module \PCplus4..
+Finding unused cells or wires in module \ProgramCounter..
+Finding unused cells or wires in module \Reg_file..
+Finding unused cells or wires in module \data_memory..
+Finding unused cells or wires in module \mux1..
+Finding unused cells or wires in module \mux2..
+Finding unused cells or wires in module \mux3..
+Finding unused cells or wires in module \riscv_single_cycle..
+
+5.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+5.11. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory \I_mem in module \Instruction_memory:
+  created 64 $dff cells and 0 static cells of width 14.
+  read interface: 0 $dff and 63 $mux cells.
+  write interface: 0 write mux blocks.
+Mapping memory \D_mem in module \data_memory:
+  created 64 $dff cells and 0 static cells of width 32.
+  read interface: 0 $dff and 63 $mux cells.
+  write interface: 64 write mux blocks.
+
+6. Executing OPT pass (performing simple optimizations).
+
+6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ALU_Control.
+Optimizing module ALU_unit.
+Optimizing module Adder.
+Optimizing module Control_unit.
+Optimizing module ImmGen.
+Optimizing module Instruction_memory.
+<suppressed ~54 debug messages>
+Optimizing module PCplus4.
+Optimizing module ProgramCounter.
+Optimizing module Reg_file.
+Optimizing module data_memory.
+<suppressed ~12 debug messages>
+Optimizing module mux1.
+Optimizing module mux2.
+Optimizing module mux3.
+Optimizing module riscv_single_cycle.
+
+6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ALU_Control'.
+Finding identical cells in module `\ALU_unit'.
+Finding identical cells in module `\Adder'.
+Finding identical cells in module `\Control_unit'.
+Finding identical cells in module `\ImmGen'.
+Finding identical cells in module `\Instruction_memory'.
+Finding identical cells in module `\PCplus4'.
+Finding identical cells in module `\ProgramCounter'.
+Finding identical cells in module `\Reg_file'.
+Finding identical cells in module `\data_memory'.
+Finding identical cells in module `\mux1'.
+Finding identical cells in module `\mux2'.
+Finding identical cells in module `\mux3'.
+Finding identical cells in module `\riscv_single_cycle'.
+Removed a total of 0 cells.
+
+6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ALU_Control..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \ALU_unit..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \Adder..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \Control_unit..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \ImmGen..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \Instruction_memory..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \PCplus4..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \ProgramCounter..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \Reg_file..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \data_memory..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \mux1..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \mux2..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \mux3..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \riscv_single_cycle..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~85 debug messages>
+
+6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ALU_Control.
+  Optimizing cells in module \ALU_unit.
+  Optimizing cells in module \Adder.
+  Optimizing cells in module \Control_unit.
+  Optimizing cells in module \ImmGen.
+  Optimizing cells in module \Instruction_memory.
+  Optimizing cells in module \PCplus4.
+  Optimizing cells in module \ProgramCounter.
+  Optimizing cells in module \Reg_file.
+  Optimizing cells in module \data_memory.
+  Optimizing cells in module \mux1.
+  Optimizing cells in module \mux2.
+  Optimizing cells in module \mux3.
+  Optimizing cells in module \riscv_single_cycle.
+Performed a total of 0 changes.
+
+6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ALU_Control'.
+Finding identical cells in module `\ALU_unit'.
+Finding identical cells in module `\Adder'.
+Finding identical cells in module `\Control_unit'.
+Finding identical cells in module `\ImmGen'.
+Finding identical cells in module `\Instruction_memory'.
+Finding identical cells in module `\PCplus4'.
+Finding identical cells in module `\ProgramCounter'.
+Finding identical cells in module `\Reg_file'.
+Finding identical cells in module `\data_memory'.
+Finding identical cells in module `\mux1'.
+Finding identical cells in module `\mux2'.
+Finding identical cells in module `\mux3'.
+Finding identical cells in module `\riscv_single_cycle'.
+Removed a total of 0 cells.
+
+6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ALU_Control..
+Finding unused cells or wires in module \ALU_unit..
+Finding unused cells or wires in module \Adder..
+Finding unused cells or wires in module \Control_unit..
+Finding unused cells or wires in module \ImmGen..
+Finding unused cells or wires in module \Instruction_memory..
+Finding unused cells or wires in module \PCplus4..
+Finding unused cells or wires in module \ProgramCounter..
+Finding unused cells or wires in module \Reg_file..
+Finding unused cells or wires in module \data_memory..
+Finding unused cells or wires in module \mux1..
+Finding unused cells or wires in module \mux2..
+Finding unused cells or wires in module \mux3..
+Finding unused cells or wires in module \riscv_single_cycle..
+Removed 0 unused cells and 252 unused wires.
+<suppressed ~2 debug messages>
+
+6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ALU_Control.
+Optimizing module ALU_unit.
+Optimizing module Adder.
+Optimizing module Control_unit.
+Optimizing module ImmGen.
+Optimizing module Instruction_memory.
+Optimizing module PCplus4.
+Optimizing module ProgramCounter.
+Optimizing module Reg_file.
+Optimizing module data_memory.
+Optimizing module mux1.
+Optimizing module mux2.
+Optimizing module mux3.
+Optimizing module riscv_single_cycle.
+
+6.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ALU_Control..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \ALU_unit..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \Adder..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \Control_unit..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \ImmGen..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \Instruction_memory..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \PCplus4..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \ProgramCounter..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \Reg_file..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \data_memory..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \mux1..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \mux2..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \mux3..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \riscv_single_cycle..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~85 debug messages>
+
+6.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ALU_Control.
+  Optimizing cells in module \ALU_unit.
+  Optimizing cells in module \Adder.
+  Optimizing cells in module \Control_unit.
+  Optimizing cells in module \ImmGen.
+  Optimizing cells in module \Instruction_memory.
+  Optimizing cells in module \PCplus4.
+  Optimizing cells in module \ProgramCounter.
+  Optimizing cells in module \Reg_file.
+  Optimizing cells in module \data_memory.
+  Optimizing cells in module \mux1.
+  Optimizing cells in module \mux2.
+  Optimizing cells in module \mux3.
+  Optimizing cells in module \riscv_single_cycle.
+Performed a total of 0 changes.
+
+6.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ALU_Control'.
+Finding identical cells in module `\ALU_unit'.
+Finding identical cells in module `\Adder'.
+Finding identical cells in module `\Control_unit'.
+Finding identical cells in module `\ImmGen'.
+Finding identical cells in module `\Instruction_memory'.
+Finding identical cells in module `\PCplus4'.
+Finding identical cells in module `\ProgramCounter'.
+Finding identical cells in module `\Reg_file'.
+Finding identical cells in module `\data_memory'.
+Finding identical cells in module `\mux1'.
+Finding identical cells in module `\mux2'.
+Finding identical cells in module `\mux3'.
+Finding identical cells in module `\riscv_single_cycle'.
+Removed a total of 0 cells.
+
+6.13. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $memory\D_mem[9]$1402 ($dff) from module data_memory (D = $0$memwr$\D_mem$riscv_single_cycle.v:312$45_DATA[31:0]$48, Q = \D_mem[9]).
+Adding EN signal on $memory\D_mem[8]$1400 ($dff) from module data_memory (D = $0$memwr$\D_mem$riscv_single_cycle.v:312$45_DATA[31:0]$48, Q = \D_mem[8]).
+Adding EN signal on $memory\D_mem[7]$1398 ($dff) from module data_memory (D = $0$memwr$\D_mem$riscv_single_cycle.v:312$45_DATA[31:0]$48, Q = \D_mem[7]).
+Adding EN signal on $memory\D_mem[6]$1396 ($dff) from module data_memory (D = $0$memwr$\D_mem$riscv_single_cycle.v:312$45_DATA[31:0]$48, Q = \D_mem[6]).
+Adding EN signal on $memory\D_mem[63]$1510 ($dff) from module data_memory (D = $0$memwr$\D_mem$riscv_single_cycle.v:312$45_DATA[31:0]$48, Q = \D_mem[63]).
+Adding EN signal on $memory\D_mem[62]$1508 ($dff) from module data_memory (D = $0$memwr$\D_mem$riscv_single_cycle.v:312$45_DATA[31:0]$48, Q = \D_mem[62]).
+Adding EN signal on $memory\D_mem[61]$1506 ($dff) from module data_memory (D = $0$memwr$\D_mem$riscv_single_cycle.v:312$45_DATA[31:0]$48, Q = \D_mem[61]).
+Adding EN signal on $memory\D_mem[60]$1504 ($dff) from module data_memory (D = $0$memwr$\D_mem$riscv_single_cycle.v:312$45_DATA[31:0]$48, Q = \D_mem[60]).
+Adding EN signal on $memory\D_mem[5]$1394 ($dff) from module data_memory (D = $0$memwr$\D_mem$riscv_single_cycle.v:312$45_DATA[31:0]$48, Q = \D_mem[5]).
+Adding EN signal on $memory\D_mem[59]$1502 ($dff) from module data_memory (D = $0$memwr$\D_mem$riscv_single_cycle.v:312$45_DATA[31:0]$48, Q = \D_mem[59]).
+Adding EN signal on $memory\D_mem[58]$1500 ($dff) from module data_memory (D = $0$memwr$\D_mem$riscv_single_cycle.v:312$45_DATA[31:0]$48, Q = \D_mem[58]).
+Adding EN signal on $memory\D_mem[57]$1498 ($dff) from module data_memory (D = $0$memwr$\D_mem$riscv_single_cycle.v:312$45_DATA[31:0]$48, Q = \D_mem[57]).
+Adding EN signal on $memory\D_mem[56]$1496 ($dff) from module data_memory (D = $0$memwr$\D_mem$riscv_single_cycle.v:312$45_DATA[31:0]$48, Q = \D_mem[56]).
+Adding EN signal on $memory\D_mem[55]$1494 ($dff) from module data_memory (D = $0$memwr$\D_mem$riscv_single_cycle.v:312$45_DATA[31:0]$48, Q = \D_mem[55]).
+Adding EN signal on $memory\D_mem[54]$1492 ($dff) from module data_memory (D = $0$memwr$\D_mem$riscv_single_cycle.v:312$45_DATA[31:0]$48, Q = \D_mem[54]).
+Adding EN signal on $memory\D_mem[53]$1490 ($dff) from module data_memory (D = $0$memwr$\D_mem$riscv_single_cycle.v:312$45_DATA[31:0]$48, Q = \D_mem[53]).
+Adding EN signal on $memory\D_mem[52]$1488 ($dff) from module data_memory (D = $0$memwr$\D_mem$riscv_single_cycle.v:312$45_DATA[31:0]$48, Q = \D_mem[52]).
+Adding EN signal on $memory\D_mem[51]$1486 ($dff) from module data_memory (D = $0$memwr$\D_mem$riscv_single_cycle.v:312$45_DATA[31:0]$48, Q = \D_mem[51]).
+Adding EN signal on $memory\D_mem[50]$1484 ($dff) from module data_memory (D = $0$memwr$\D_mem$riscv_single_cycle.v:312$45_DATA[31:0]$48, Q = \D_mem[50]).
+Adding EN signal on $memory\D_mem[4]$1392 ($dff) from module data_memory (D = $0$memwr$\D_mem$riscv_single_cycle.v:312$45_DATA[31:0]$48, Q = \D_mem[4]).
+Adding EN signal on $memory\D_mem[49]$1482 ($dff) from module data_memory (D = $0$memwr$\D_mem$riscv_single_cycle.v:312$45_DATA[31:0]$48, Q = \D_mem[49]).
+Adding EN signal on $memory\D_mem[48]$1480 ($dff) from module data_memory (D = $0$memwr$\D_mem$riscv_single_cycle.v:312$45_DATA[31:0]$48, Q = \D_mem[48]).
+Adding EN signal on $memory\D_mem[47]$1478 ($dff) from module data_memory (D = $0$memwr$\D_mem$riscv_single_cycle.v:312$45_DATA[31:0]$48, Q = \D_mem[47]).
+Adding EN signal on $memory\D_mem[46]$1476 ($dff) from module data_memory (D = $0$memwr$\D_mem$riscv_single_cycle.v:312$45_DATA[31:0]$48, Q = \D_mem[46]).
+Adding EN signal on $memory\D_mem[45]$1474 ($dff) from module data_memory (D = $0$memwr$\D_mem$riscv_single_cycle.v:312$45_DATA[31:0]$48, Q = \D_mem[45]).
+Adding EN signal on $memory\D_mem[44]$1472 ($dff) from module data_memory (D = $0$memwr$\D_mem$riscv_single_cycle.v:312$45_DATA[31:0]$48, Q = \D_mem[44]).
+Adding EN signal on $memory\D_mem[43]$1470 ($dff) from module data_memory (D = $0$memwr$\D_mem$riscv_single_cycle.v:312$45_DATA[31:0]$48, Q = \D_mem[43]).
+Adding EN signal on $memory\D_mem[42]$1468 ($dff) from module data_memory (D = $0$memwr$\D_mem$riscv_single_cycle.v:312$45_DATA[31:0]$48, Q = \D_mem[42]).
+Adding EN signal on $memory\D_mem[41]$1466 ($dff) from module data_memory (D = $0$memwr$\D_mem$riscv_single_cycle.v:312$45_DATA[31:0]$48, Q = \D_mem[41]).
+Adding EN signal on $memory\D_mem[40]$1464 ($dff) from module data_memory (D = $0$memwr$\D_mem$riscv_single_cycle.v:312$45_DATA[31:0]$48, Q = \D_mem[40]).
+Adding EN signal on $memory\D_mem[3]$1390 ($dff) from module data_memory (D = $0$memwr$\D_mem$riscv_single_cycle.v:312$45_DATA[31:0]$48, Q = \D_mem[3]).
+Adding EN signal on $memory\D_mem[39]$1462 ($dff) from module data_memory (D = $0$memwr$\D_mem$riscv_single_cycle.v:312$45_DATA[31:0]$48, Q = \D_mem[39]).
+Adding EN signal on $memory\D_mem[38]$1460 ($dff) from module data_memory (D = $0$memwr$\D_mem$riscv_single_cycle.v:312$45_DATA[31:0]$48, Q = \D_mem[38]).
+Adding EN signal on $memory\D_mem[37]$1458 ($dff) from module data_memory (D = $0$memwr$\D_mem$riscv_single_cycle.v:312$45_DATA[31:0]$48, Q = \D_mem[37]).
+Adding EN signal on $memory\D_mem[36]$1456 ($dff) from module data_memory (D = $0$memwr$\D_mem$riscv_single_cycle.v:312$45_DATA[31:0]$48, Q = \D_mem[36]).
+Adding EN signal on $memory\D_mem[35]$1454 ($dff) from module data_memory (D = $0$memwr$\D_mem$riscv_single_cycle.v:312$45_DATA[31:0]$48, Q = \D_mem[35]).
+Adding EN signal on $memory\D_mem[34]$1452 ($dff) from module data_memory (D = $0$memwr$\D_mem$riscv_single_cycle.v:312$45_DATA[31:0]$48, Q = \D_mem[34]).
+Adding EN signal on $memory\D_mem[33]$1450 ($dff) from module data_memory (D = $0$memwr$\D_mem$riscv_single_cycle.v:312$45_DATA[31:0]$48, Q = \D_mem[33]).
+Adding EN signal on $memory\D_mem[32]$1448 ($dff) from module data_memory (D = $0$memwr$\D_mem$riscv_single_cycle.v:312$45_DATA[31:0]$48, Q = \D_mem[32]).
+Adding EN signal on $memory\D_mem[31]$1446 ($dff) from module data_memory (D = $0$memwr$\D_mem$riscv_single_cycle.v:312$45_DATA[31:0]$48, Q = \D_mem[31]).
+Adding EN signal on $memory\D_mem[30]$1444 ($dff) from module data_memory (D = $0$memwr$\D_mem$riscv_single_cycle.v:312$45_DATA[31:0]$48, Q = \D_mem[30]).
+Adding EN signal on $memory\D_mem[2]$1388 ($dff) from module data_memory (D = $0$memwr$\D_mem$riscv_single_cycle.v:312$45_DATA[31:0]$48, Q = \D_mem[2]).
+Adding EN signal on $memory\D_mem[29]$1442 ($dff) from module data_memory (D = $0$memwr$\D_mem$riscv_single_cycle.v:312$45_DATA[31:0]$48, Q = \D_mem[29]).
+Adding EN signal on $memory\D_mem[28]$1440 ($dff) from module data_memory (D = $0$memwr$\D_mem$riscv_single_cycle.v:312$45_DATA[31:0]$48, Q = \D_mem[28]).
+Adding EN signal on $memory\D_mem[27]$1438 ($dff) from module data_memory (D = $0$memwr$\D_mem$riscv_single_cycle.v:312$45_DATA[31:0]$48, Q = \D_mem[27]).
+Adding EN signal on $memory\D_mem[26]$1436 ($dff) from module data_memory (D = $0$memwr$\D_mem$riscv_single_cycle.v:312$45_DATA[31:0]$48, Q = \D_mem[26]).
+Adding EN signal on $memory\D_mem[25]$1434 ($dff) from module data_memory (D = $0$memwr$\D_mem$riscv_single_cycle.v:312$45_DATA[31:0]$48, Q = \D_mem[25]).
+Adding EN signal on $memory\D_mem[24]$1432 ($dff) from module data_memory (D = $0$memwr$\D_mem$riscv_single_cycle.v:312$45_DATA[31:0]$48, Q = \D_mem[24]).
+Adding EN signal on $memory\D_mem[23]$1430 ($dff) from module data_memory (D = $0$memwr$\D_mem$riscv_single_cycle.v:312$45_DATA[31:0]$48, Q = \D_mem[23]).
+Adding EN signal on $memory\D_mem[22]$1428 ($dff) from module data_memory (D = $0$memwr$\D_mem$riscv_single_cycle.v:312$45_DATA[31:0]$48, Q = \D_mem[22]).
+Adding EN signal on $memory\D_mem[21]$1426 ($dff) from module data_memory (D = $0$memwr$\D_mem$riscv_single_cycle.v:312$45_DATA[31:0]$48, Q = \D_mem[21]).
+Adding EN signal on $memory\D_mem[20]$1424 ($dff) from module data_memory (D = $0$memwr$\D_mem$riscv_single_cycle.v:312$45_DATA[31:0]$48, Q = \D_mem[20]).
+Adding EN signal on $memory\D_mem[1]$1386 ($dff) from module data_memory (D = $0$memwr$\D_mem$riscv_single_cycle.v:312$45_DATA[31:0]$48, Q = \D_mem[1]).
+Adding EN signal on $memory\D_mem[19]$1422 ($dff) from module data_memory (D = $0$memwr$\D_mem$riscv_single_cycle.v:312$45_DATA[31:0]$48, Q = \D_mem[19]).
+Adding EN signal on $memory\D_mem[18]$1420 ($dff) from module data_memory (D = $0$memwr$\D_mem$riscv_single_cycle.v:312$45_DATA[31:0]$48, Q = \D_mem[18]).
+Adding EN signal on $memory\D_mem[17]$1418 ($dff) from module data_memory (D = $0$memwr$\D_mem$riscv_single_cycle.v:312$45_DATA[31:0]$48, Q = \D_mem[17]).
+Adding EN signal on $memory\D_mem[16]$1416 ($dff) from module data_memory (D = $0$memwr$\D_mem$riscv_single_cycle.v:312$45_DATA[31:0]$48, Q = \D_mem[16]).
+Adding EN signal on $memory\D_mem[15]$1414 ($dff) from module data_memory (D = $0$memwr$\D_mem$riscv_single_cycle.v:312$45_DATA[31:0]$48, Q = \D_mem[15]).
+Adding EN signal on $memory\D_mem[14]$1412 ($dff) from module data_memory (D = $0$memwr$\D_mem$riscv_single_cycle.v:312$45_DATA[31:0]$48, Q = \D_mem[14]).
+Adding EN signal on $memory\D_mem[13]$1410 ($dff) from module data_memory (D = $0$memwr$\D_mem$riscv_single_cycle.v:312$45_DATA[31:0]$48, Q = \D_mem[13]).
+Adding EN signal on $memory\D_mem[12]$1408 ($dff) from module data_memory (D = $0$memwr$\D_mem$riscv_single_cycle.v:312$45_DATA[31:0]$48, Q = \D_mem[12]).
+Adding EN signal on $memory\D_mem[11]$1406 ($dff) from module data_memory (D = $0$memwr$\D_mem$riscv_single_cycle.v:312$45_DATA[31:0]$48, Q = \D_mem[11]).
+Adding EN signal on $memory\D_mem[10]$1404 ($dff) from module data_memory (D = $0$memwr$\D_mem$riscv_single_cycle.v:312$45_DATA[31:0]$48, Q = \D_mem[10]).
+Adding EN signal on $memory\D_mem[0]$1384 ($dff) from module data_memory (D = $0$memwr$\D_mem$riscv_single_cycle.v:312$45_DATA[31:0]$48, Q = \D_mem[0]).
+
+6.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ALU_Control..
+Finding unused cells or wires in module \ALU_unit..
+Finding unused cells or wires in module \Adder..
+Finding unused cells or wires in module \Control_unit..
+Finding unused cells or wires in module \ImmGen..
+Finding unused cells or wires in module \Instruction_memory..
+Finding unused cells or wires in module \PCplus4..
+Finding unused cells or wires in module \ProgramCounter..
+Finding unused cells or wires in module \Reg_file..
+Finding unused cells or wires in module \data_memory..
+Finding unused cells or wires in module \mux1..
+Finding unused cells or wires in module \mux2..
+Finding unused cells or wires in module \mux3..
+Finding unused cells or wires in module \riscv_single_cycle..
+Removed 64 unused cells and 64 unused wires.
+<suppressed ~65 debug messages>
+
+6.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ALU_Control.
+Optimizing module ALU_unit.
+Optimizing module Adder.
+Optimizing module Control_unit.
+Optimizing module ImmGen.
+Optimizing module Instruction_memory.
+Optimizing module PCplus4.
+Optimizing module ProgramCounter.
+Optimizing module Reg_file.
+Optimizing module data_memory.
+Optimizing module mux1.
+Optimizing module mux2.
+Optimizing module mux3.
+Optimizing module riscv_single_cycle.
+
+6.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ALU_Control..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \ALU_unit..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \Adder..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \Control_unit..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \ImmGen..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \Instruction_memory..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \PCplus4..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \ProgramCounter..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \Reg_file..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \data_memory..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \mux1..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \mux2..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \mux3..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \riscv_single_cycle..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~21 debug messages>
+
+6.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ALU_Control.
+  Optimizing cells in module \ALU_unit.
+  Optimizing cells in module \Adder.
+  Optimizing cells in module \Control_unit.
+  Optimizing cells in module \ImmGen.
+  Optimizing cells in module \Instruction_memory.
+  Optimizing cells in module \PCplus4.
+  Optimizing cells in module \ProgramCounter.
+  Optimizing cells in module \Reg_file.
+  Optimizing cells in module \data_memory.
+  Optimizing cells in module \mux1.
+  Optimizing cells in module \mux2.
+  Optimizing cells in module \mux3.
+  Optimizing cells in module \riscv_single_cycle.
+Performed a total of 0 changes.
+
+6.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ALU_Control'.
+Finding identical cells in module `\ALU_unit'.
+Finding identical cells in module `\Adder'.
+Finding identical cells in module `\Control_unit'.
+Finding identical cells in module `\ImmGen'.
+Finding identical cells in module `\Instruction_memory'.
+Finding identical cells in module `\PCplus4'.
+Finding identical cells in module `\ProgramCounter'.
+Finding identical cells in module `\Reg_file'.
+Finding identical cells in module `\data_memory'.
+Finding identical cells in module `\mux1'.
+Finding identical cells in module `\mux2'.
+Finding identical cells in module `\mux3'.
+Finding identical cells in module `\riscv_single_cycle'.
+Removed a total of 0 cells.
+
+6.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ALU_Control..
+Finding unused cells or wires in module \ALU_unit..
+Finding unused cells or wires in module \Adder..
+Finding unused cells or wires in module \Control_unit..
+Finding unused cells or wires in module \ImmGen..
+Finding unused cells or wires in module \Instruction_memory..
+Finding unused cells or wires in module \PCplus4..
+Finding unused cells or wires in module \ProgramCounter..
+Finding unused cells or wires in module \Reg_file..
+Finding unused cells or wires in module \data_memory..
+Finding unused cells or wires in module \mux1..
+Finding unused cells or wires in module \mux2..
+Finding unused cells or wires in module \mux3..
+Finding unused cells or wires in module \riscv_single_cycle..
+
+6.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ALU_Control.
+Optimizing module ALU_unit.
+Optimizing module Adder.
+Optimizing module Control_unit.
+Optimizing module ImmGen.
+Optimizing module Instruction_memory.
+Optimizing module PCplus4.
+Optimizing module ProgramCounter.
+Optimizing module Reg_file.
+Optimizing module data_memory.
+Optimizing module mux1.
+Optimizing module mux2.
+Optimizing module mux3.
+Optimizing module riscv_single_cycle.
+
+6.23. Finished OPT passes. (There is nothing left to do.)
+
+7. Executing SYNTH pass.
+
+7.1. Executing HIERARCHY pass (managing design hierarchy).
+
+7.1.1. Analyzing design hierarchy..
+Top module:  \riscv_single_cycle
+Used module:     \ALU_unit
+Used module:     \ALU_Control
+Used module:     \mux1
+Used module:     \Adder
+Used module:     \Control_unit
+Used module:     \data_memory
+Used module:     \ImmGen
+Used module:     \Instruction_memory
+Used module:     \mux2
+Used module:     \ProgramCounter
+Used module:     \PCplus4
+Used module:     \Reg_file
+Used module:     \mux3
+
+7.1.2. Analyzing design hierarchy..
+Top module:  \riscv_single_cycle
+Used module:     \ALU_unit
+Used module:     \ALU_Control
+Used module:     \mux1
+Used module:     \Adder
+Used module:     \Control_unit
+Used module:     \data_memory
+Used module:     \ImmGen
+Used module:     \Instruction_memory
+Used module:     \mux2
+Used module:     \ProgramCounter
+Used module:     \PCplus4
+Used module:     \Reg_file
+Used module:     \mux3
+Removed 0 unused modules.
+
+7.2. Executing PROC pass (convert processes to netlists).
+
+7.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+7.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+7.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+7.2.4. Executing PROC_INIT pass (extract init attributes).
+
+7.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+7.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+7.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+7.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+7.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+7.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+7.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+7.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ALU_Control.
+Optimizing module ALU_unit.
+Optimizing module Adder.
+Optimizing module Control_unit.
+Optimizing module ImmGen.
+Optimizing module Instruction_memory.
+Optimizing module PCplus4.
+Optimizing module ProgramCounter.
+Optimizing module Reg_file.
+Optimizing module data_memory.
+Optimizing module mux1.
+Optimizing module mux2.
+Optimizing module mux3.
+Optimizing module riscv_single_cycle.
+
+7.3. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ALU_Control.
+Optimizing module ALU_unit.
+Optimizing module Adder.
+Optimizing module Control_unit.
+Optimizing module ImmGen.
+Optimizing module Instruction_memory.
+Optimizing module PCplus4.
+Optimizing module ProgramCounter.
+Optimizing module Reg_file.
+Optimizing module data_memory.
+Optimizing module mux1.
+Optimizing module mux2.
+Optimizing module mux3.
+Optimizing module riscv_single_cycle.
+
+7.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ALU_Control..
+Finding unused cells or wires in module \ALU_unit..
+Finding unused cells or wires in module \Adder..
+Finding unused cells or wires in module \Control_unit..
+Finding unused cells or wires in module \ImmGen..
+Finding unused cells or wires in module \Instruction_memory..
+Finding unused cells or wires in module \PCplus4..
+Finding unused cells or wires in module \ProgramCounter..
+Finding unused cells or wires in module \Reg_file..
+Finding unused cells or wires in module \data_memory..
+Finding unused cells or wires in module \mux1..
+Finding unused cells or wires in module \mux2..
+Finding unused cells or wires in module \mux3..
+Finding unused cells or wires in module \riscv_single_cycle..
+
+7.5. Executing CHECK pass (checking for obvious problems).
+Checking module ALU_Control...
+Checking module ALU_unit...
+Checking module Adder...
+Checking module Control_unit...
+Checking module ImmGen...
+Checking module Instruction_memory...
+Checking module PCplus4...
+Checking module ProgramCounter...
+Checking module Reg_file...
+Checking module data_memory...
+Checking module mux1...
+Checking module mux2...
+Checking module mux3...
+Checking module riscv_single_cycle...
+Found and reported 0 problems.
+
+7.6. Executing OPT pass (performing simple optimizations).
+
+7.6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ALU_Control.
+Optimizing module ALU_unit.
+Optimizing module Adder.
+Optimizing module Control_unit.
+Optimizing module ImmGen.
+Optimizing module Instruction_memory.
+Optimizing module PCplus4.
+Optimizing module ProgramCounter.
+Optimizing module Reg_file.
+Optimizing module data_memory.
+Optimizing module mux1.
+Optimizing module mux2.
+Optimizing module mux3.
+Optimizing module riscv_single_cycle.
+
+7.6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ALU_Control'.
+Finding identical cells in module `\ALU_unit'.
+Finding identical cells in module `\Adder'.
+Finding identical cells in module `\Control_unit'.
+Finding identical cells in module `\ImmGen'.
+Finding identical cells in module `\Instruction_memory'.
+Finding identical cells in module `\PCplus4'.
+Finding identical cells in module `\ProgramCounter'.
+Finding identical cells in module `\Reg_file'.
+Finding identical cells in module `\data_memory'.
+Finding identical cells in module `\mux1'.
+Finding identical cells in module `\mux2'.
+Finding identical cells in module `\mux3'.
+Finding identical cells in module `\riscv_single_cycle'.
+Removed a total of 0 cells.
+
+7.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ALU_Control..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \ALU_unit..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \Adder..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \Control_unit..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \ImmGen..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \Instruction_memory..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \PCplus4..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \ProgramCounter..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \Reg_file..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \data_memory..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \mux1..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \mux2..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \mux3..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \riscv_single_cycle..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~21 debug messages>
+
+7.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ALU_Control.
+  Optimizing cells in module \ALU_unit.
+  Optimizing cells in module \Adder.
+  Optimizing cells in module \Control_unit.
+  Optimizing cells in module \ImmGen.
+  Optimizing cells in module \Instruction_memory.
+  Optimizing cells in module \PCplus4.
+  Optimizing cells in module \ProgramCounter.
+  Optimizing cells in module \Reg_file.
+  Optimizing cells in module \data_memory.
+  Optimizing cells in module \mux1.
+  Optimizing cells in module \mux2.
+  Optimizing cells in module \mux3.
+  Optimizing cells in module \riscv_single_cycle.
+Performed a total of 0 changes.
+
+7.6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ALU_Control'.
+Finding identical cells in module `\ALU_unit'.
+Finding identical cells in module `\Adder'.
+Finding identical cells in module `\Control_unit'.
+Finding identical cells in module `\ImmGen'.
+Finding identical cells in module `\Instruction_memory'.
+Finding identical cells in module `\PCplus4'.
+Finding identical cells in module `\ProgramCounter'.
+Finding identical cells in module `\Reg_file'.
+Finding identical cells in module `\data_memory'.
+Finding identical cells in module `\mux1'.
+Finding identical cells in module `\mux2'.
+Finding identical cells in module `\mux3'.
+Finding identical cells in module `\riscv_single_cycle'.
+Removed a total of 0 cells.
+
+7.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ALU_Control..
+Finding unused cells or wires in module \ALU_unit..
+Finding unused cells or wires in module \Adder..
+Finding unused cells or wires in module \Control_unit..
+Finding unused cells or wires in module \ImmGen..
+Finding unused cells or wires in module \Instruction_memory..
+Finding unused cells or wires in module \PCplus4..
+Finding unused cells or wires in module \ProgramCounter..
+Finding unused cells or wires in module \Reg_file..
+Finding unused cells or wires in module \data_memory..
+Finding unused cells or wires in module \mux1..
+Finding unused cells or wires in module \mux2..
+Finding unused cells or wires in module \mux3..
+Finding unused cells or wires in module \riscv_single_cycle..
+
+7.6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ALU_Control.
+Optimizing module ALU_unit.
+Optimizing module Adder.
+Optimizing module Control_unit.
+Optimizing module ImmGen.
+Optimizing module Instruction_memory.
+Optimizing module PCplus4.
+Optimizing module ProgramCounter.
+Optimizing module Reg_file.
+Optimizing module data_memory.
+Optimizing module mux1.
+Optimizing module mux2.
+Optimizing module mux3.
+Optimizing module riscv_single_cycle.
+
+7.6.9. Finished OPT passes. (There is nothing left to do.)
+
+7.7. Executing FSM pass (extract and optimize FSM).
+
+7.7.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+7.7.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+7.7.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+7.7.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ALU_Control..
+Finding unused cells or wires in module \ALU_unit..
+Finding unused cells or wires in module \Adder..
+Finding unused cells or wires in module \Control_unit..
+Finding unused cells or wires in module \ImmGen..
+Finding unused cells or wires in module \Instruction_memory..
+Finding unused cells or wires in module \PCplus4..
+Finding unused cells or wires in module \ProgramCounter..
+Finding unused cells or wires in module \Reg_file..
+Finding unused cells or wires in module \data_memory..
+Finding unused cells or wires in module \mux1..
+Finding unused cells or wires in module \mux2..
+Finding unused cells or wires in module \mux3..
+Finding unused cells or wires in module \riscv_single_cycle..
+
+7.7.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+7.7.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+7.7.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+7.7.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+7.8. Executing OPT pass (performing simple optimizations).
+
+7.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ALU_Control.
+Optimizing module ALU_unit.
+Optimizing module Adder.
+Optimizing module Control_unit.
+Optimizing module ImmGen.
+Optimizing module Instruction_memory.
+Optimizing module PCplus4.
+Optimizing module ProgramCounter.
+Optimizing module Reg_file.
+Optimizing module data_memory.
+Optimizing module mux1.
+Optimizing module mux2.
+Optimizing module mux3.
+Optimizing module riscv_single_cycle.
+
+7.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ALU_Control'.
+Finding identical cells in module `\ALU_unit'.
+Finding identical cells in module `\Adder'.
+Finding identical cells in module `\Control_unit'.
+Finding identical cells in module `\ImmGen'.
+Finding identical cells in module `\Instruction_memory'.
+Finding identical cells in module `\PCplus4'.
+Finding identical cells in module `\ProgramCounter'.
+Finding identical cells in module `\Reg_file'.
+Finding identical cells in module `\data_memory'.
+Finding identical cells in module `\mux1'.
+Finding identical cells in module `\mux2'.
+Finding identical cells in module `\mux3'.
+Finding identical cells in module `\riscv_single_cycle'.
+Removed a total of 0 cells.
+
+7.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ALU_Control..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \ALU_unit..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \Adder..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \Control_unit..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \ImmGen..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \Instruction_memory..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \PCplus4..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \ProgramCounter..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \Reg_file..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \data_memory..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \mux1..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \mux2..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \mux3..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \riscv_single_cycle..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~21 debug messages>
+
+7.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ALU_Control.
+  Optimizing cells in module \ALU_unit.
+  Optimizing cells in module \Adder.
+  Optimizing cells in module \Control_unit.
+  Optimizing cells in module \ImmGen.
+  Optimizing cells in module \Instruction_memory.
+  Optimizing cells in module \PCplus4.
+  Optimizing cells in module \ProgramCounter.
+  Optimizing cells in module \Reg_file.
+  Optimizing cells in module \data_memory.
+  Optimizing cells in module \mux1.
+  Optimizing cells in module \mux2.
+  Optimizing cells in module \mux3.
+  Optimizing cells in module \riscv_single_cycle.
+Performed a total of 0 changes.
+
+7.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ALU_Control'.
+Finding identical cells in module `\ALU_unit'.
+Finding identical cells in module `\Adder'.
+Finding identical cells in module `\Control_unit'.
+Finding identical cells in module `\ImmGen'.
+Finding identical cells in module `\Instruction_memory'.
+Finding identical cells in module `\PCplus4'.
+Finding identical cells in module `\ProgramCounter'.
+Finding identical cells in module `\Reg_file'.
+Finding identical cells in module `\data_memory'.
+Finding identical cells in module `\mux1'.
+Finding identical cells in module `\mux2'.
+Finding identical cells in module `\mux3'.
+Finding identical cells in module `\riscv_single_cycle'.
+Removed a total of 0 cells.
+
+7.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ALU_Control..
+Finding unused cells or wires in module \ALU_unit..
+Finding unused cells or wires in module \Adder..
+Finding unused cells or wires in module \Control_unit..
+Finding unused cells or wires in module \ImmGen..
+Finding unused cells or wires in module \Instruction_memory..
+Finding unused cells or wires in module \PCplus4..
+Finding unused cells or wires in module \ProgramCounter..
+Finding unused cells or wires in module \Reg_file..
+Finding unused cells or wires in module \data_memory..
+Finding unused cells or wires in module \mux1..
+Finding unused cells or wires in module \mux2..
+Finding unused cells or wires in module \mux3..
+Finding unused cells or wires in module \riscv_single_cycle..
+
+7.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ALU_Control.
+Optimizing module ALU_unit.
+Optimizing module Adder.
+Optimizing module Control_unit.
+Optimizing module ImmGen.
+Optimizing module Instruction_memory.
+Optimizing module PCplus4.
+Optimizing module ProgramCounter.
+Optimizing module Reg_file.
+Optimizing module data_memory.
+Optimizing module mux1.
+Optimizing module mux2.
+Optimizing module mux3.
+Optimizing module riscv_single_cycle.
+
+7.8.9. Finished OPT passes. (There is nothing left to do.)
+
+7.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 4) from mux cell ALU_Control.$procmux$97 ($pmux).
+Removed top 1 bits (of 5) from port B of cell ALU_Control.$procmux$105_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell ALU_Control.$procmux$106_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell ALU_Control.$procmux$107_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell ALU_Control.$procmux$108_CMP0 ($eq).
+Removed top 31 bits (of 32) from mux cell ALU_unit.$ternary$riscv_single_cycle.v:244$40 ($mux).
+Removed top 31 bits (of 32) from mux cell ALU_unit.$ternary$riscv_single_cycle.v:245$42 ($mux).
+Removed top 1 bits (of 4) from port B of cell ALU_unit.$procmux$111_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell ALU_unit.$procmux$112_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell ALU_unit.$procmux$113_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell ALU_unit.$procmux$114_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell ALU_unit.$procmux$115_CMP0 ($eq).
+Removed top 3 bits (of 4) from port B of cell ALU_unit.$procmux$116_CMP0 ($eq).
+Removed top 31 bits (of 32) from wire ALU_unit.$ternary$riscv_single_cycle.v:244$40_Y.
+Removed top 31 bits (of 32) from wire ALU_unit.$ternary$riscv_single_cycle.v:245$42_Y.
+Removed top 1 bits (of 7) from port B of cell Control_unit.$procmux$131_CMP0 ($eq).
+Removed top 2 bits (of 7) from port B of cell Control_unit.$procmux$139_CMP0 ($eq).
+Removed top 1 bits (of 7) from port B of cell Control_unit.$procmux$145_CMP0 ($eq).
+Removed top 5 bits (of 7) from port B of cell Control_unit.$procmux$159_CMP0 ($eq).
+Removed top 1 bits (of 7) from port B of cell ImmGen.$procmux$169_CMP0 ($eq).
+Removed top 5 bits (of 7) from port B of cell ImmGen.$procmux$170_CMP0 ($eq).
+Removed top 2 bits (of 7) from port B of cell ImmGen.$procmux$170_CMP1 ($eq).
+Removed top 3 bits (of 14) from mux cell Instruction_memory.$memory\I_mem$rdmux[0][5][2]$1294 ($mux).
+Removed top 1 bits (of 14) from mux cell Instruction_memory.$memory\I_mem$rdmux[0][5][0]$1288 ($mux).
+Removed top 1 bits (of 14) from wire Instruction_memory.$memory\I_mem$rdmux[0][4][0]$a$1241.
+Removed top 3 bits (of 14) from wire Instruction_memory.$memory\I_mem$rdmux[0][4][1]$a$1244.
+Removed top 29 bits (of 32) from port B of cell PCplus4.$add$riscv_single_cycle.v:33$4 ($add).
+Removed top 1 bits (of 5) from port B of cell Reg_file.$procmux$188_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell Reg_file.$procmux$189_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell Reg_file.$procmux$190_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell Reg_file.$procmux$191_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell Reg_file.$procmux$192_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell Reg_file.$procmux$193_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell Reg_file.$procmux$194_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell Reg_file.$procmux$195_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell Reg_file.$procmux$196_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell Reg_file.$procmux$197_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell Reg_file.$procmux$198_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell Reg_file.$procmux$199_CMP0 ($eq).
+Removed top 3 bits (of 5) from port B of cell Reg_file.$procmux$200_CMP0 ($eq).
+Removed top 3 bits (of 5) from port B of cell Reg_file.$procmux$201_CMP0 ($eq).
+Removed top 4 bits (of 5) from port B of cell Reg_file.$procmux$202_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell Reg_file.$procmux$221_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell Reg_file.$procmux$222_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell Reg_file.$procmux$223_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell Reg_file.$procmux$224_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell Reg_file.$procmux$225_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell Reg_file.$procmux$226_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell Reg_file.$procmux$227_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell Reg_file.$procmux$228_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell Reg_file.$procmux$229_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell Reg_file.$procmux$230_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell Reg_file.$procmux$231_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell Reg_file.$procmux$232_CMP0 ($eq).
+Removed top 3 bits (of 5) from port B of cell Reg_file.$procmux$233_CMP0 ($eq).
+Removed top 3 bits (of 5) from port B of cell Reg_file.$procmux$234_CMP0 ($eq).
+Removed top 4 bits (of 5) from port B of cell Reg_file.$procmux$235_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell Reg_file.$procmux$461_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell Reg_file.$procmux$483_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell Reg_file.$procmux$506_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell Reg_file.$procmux$530_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell Reg_file.$procmux$555_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell Reg_file.$procmux$581_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell Reg_file.$procmux$608_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell Reg_file.$procmux$636_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell Reg_file.$procmux$665_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell Reg_file.$procmux$695_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell Reg_file.$procmux$726_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell Reg_file.$procmux$758_CMP0 ($eq).
+Removed top 3 bits (of 5) from port B of cell Reg_file.$procmux$791_CMP0 ($eq).
+Removed top 3 bits (of 5) from port B of cell Reg_file.$procmux$825_CMP0 ($eq).
+Removed top 4 bits (of 5) from port B of cell Reg_file.$procmux$860_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell riscv_single_cycle.$eq$riscv_single_cycle.v:542$73 ($eq).
+Removed top 31 bits (of 32) from port B of cell riscv_single_cycle.$eq$riscv_single_cycle.v:544$78 ($eq).
+
+7.10. Executing PEEPOPT pass (run peephole optimizers).
+
+7.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ALU_Control..
+Finding unused cells or wires in module \ALU_unit..
+Finding unused cells or wires in module \Adder..
+Finding unused cells or wires in module \Control_unit..
+Finding unused cells or wires in module \ImmGen..
+Finding unused cells or wires in module \Instruction_memory..
+Finding unused cells or wires in module \PCplus4..
+Finding unused cells or wires in module \ProgramCounter..
+Finding unused cells or wires in module \Reg_file..
+Finding unused cells or wires in module \data_memory..
+Finding unused cells or wires in module \mux1..
+Finding unused cells or wires in module \mux2..
+Finding unused cells or wires in module \mux3..
+Finding unused cells or wires in module \riscv_single_cycle..
+Removed 0 unused cells and 4 unused wires.
+<suppressed ~2 debug messages>
+
+7.12. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module ALU_Control:
+  created 0 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module ALU_unit:
+  creating $macc model for $add$riscv_single_cycle.v:241$36 ($add).
+  creating $macc model for $sub$riscv_single_cycle.v:242$37 ($sub).
+  creating $alu model for $macc $sub$riscv_single_cycle.v:242$37.
+  creating $alu model for $macc $add$riscv_single_cycle.v:241$36.
+  creating $alu model for $ge$riscv_single_cycle.v:245$41 ($ge): new $alu
+  creating $alu model for $lt$riscv_single_cycle.v:244$39 ($lt): merged with $ge$riscv_single_cycle.v:245$41.
+  creating $alu cell for $ge$riscv_single_cycle.v:245$41, $lt$riscv_single_cycle.v:244$39: $auto$alumacc.cc:495:replace_alu$2226
+  creating $alu cell for $add$riscv_single_cycle.v:241$36: $auto$alumacc.cc:495:replace_alu$2241
+  creating $alu cell for $sub$riscv_single_cycle.v:242$37: $auto$alumacc.cc:495:replace_alu$2244
+  created 3 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module Adder:
+  creating $macc model for $add$riscv_single_cycle.v:381$66 ($add).
+  creating $alu model for $macc $add$riscv_single_cycle.v:381$66.
+  creating $alu cell for $add$riscv_single_cycle.v:381$66: $auto$alumacc.cc:495:replace_alu$2247
+  created 1 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module Control_unit:
+  created 0 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module ImmGen:
+  created 0 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module Instruction_memory:
+  created 0 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module PCplus4:
+  creating $macc model for $add$riscv_single_cycle.v:33$4 ($add).
+  creating $alu model for $macc $add$riscv_single_cycle.v:33$4.
+  creating $alu cell for $add$riscv_single_cycle.v:33$4: $auto$alumacc.cc:495:replace_alu$2250
+  created 1 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module ProgramCounter:
+  created 0 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module Reg_file:
+  created 0 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module data_memory:
+  created 0 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module mux1:
+  created 0 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module mux2:
+  created 0 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module mux3:
+  created 0 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module riscv_single_cycle:
+  creating $macc model for $add$riscv_single_cycle.v:538$70 ($add).
+  creating $alu model for $macc $add$riscv_single_cycle.v:538$70.
+  creating $alu cell for $add$riscv_single_cycle.v:538$70: $auto$alumacc.cc:495:replace_alu$2253
+  created 1 $alu and 0 $macc cells.
+
+7.13. Executing SHARE pass (SAT-based resource sharing).
+
+7.14. Executing OPT pass (performing simple optimizations).
+
+7.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ALU_Control.
+Optimizing module ALU_unit.
+Optimizing module Adder.
+Optimizing module Control_unit.
+Optimizing module ImmGen.
+Optimizing module Instruction_memory.
+Optimizing module PCplus4.
+Optimizing module ProgramCounter.
+Optimizing module Reg_file.
+Optimizing module data_memory.
+Optimizing module mux1.
+Optimizing module mux2.
+Optimizing module mux3.
+Optimizing module riscv_single_cycle.
+
+7.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ALU_Control'.
+Finding identical cells in module `\ALU_unit'.
+Finding identical cells in module `\Adder'.
+Finding identical cells in module `\Control_unit'.
+Finding identical cells in module `\ImmGen'.
+Finding identical cells in module `\Instruction_memory'.
+Finding identical cells in module `\PCplus4'.
+Finding identical cells in module `\ProgramCounter'.
+Finding identical cells in module `\Reg_file'.
+Finding identical cells in module `\data_memory'.
+Finding identical cells in module `\mux1'.
+Finding identical cells in module `\mux2'.
+Finding identical cells in module `\mux3'.
+Finding identical cells in module `\riscv_single_cycle'.
+Removed a total of 0 cells.
+
+7.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ALU_Control..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \ALU_unit..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \Adder..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \Control_unit..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \ImmGen..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \Instruction_memory..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \PCplus4..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \ProgramCounter..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \Reg_file..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \data_memory..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \mux1..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \mux2..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \mux3..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \riscv_single_cycle..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~21 debug messages>
+
+7.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ALU_Control.
+  Optimizing cells in module \ALU_unit.
+  Optimizing cells in module \Adder.
+  Optimizing cells in module \Control_unit.
+  Optimizing cells in module \ImmGen.
+  Optimizing cells in module \Instruction_memory.
+  Optimizing cells in module \PCplus4.
+  Optimizing cells in module \ProgramCounter.
+  Optimizing cells in module \Reg_file.
+  Optimizing cells in module \data_memory.
+  Optimizing cells in module \mux1.
+  Optimizing cells in module \mux2.
+  Optimizing cells in module \mux3.
+  Optimizing cells in module \riscv_single_cycle.
+Performed a total of 0 changes.
+
+7.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ALU_Control'.
+Finding identical cells in module `\ALU_unit'.
+Finding identical cells in module `\Adder'.
+Finding identical cells in module `\Control_unit'.
+Finding identical cells in module `\ImmGen'.
+Finding identical cells in module `\Instruction_memory'.
+Finding identical cells in module `\PCplus4'.
+Finding identical cells in module `\ProgramCounter'.
+Finding identical cells in module `\Reg_file'.
+Finding identical cells in module `\data_memory'.
+Finding identical cells in module `\mux1'.
+Finding identical cells in module `\mux2'.
+Finding identical cells in module `\mux3'.
+Finding identical cells in module `\riscv_single_cycle'.
+Removed a total of 0 cells.
+
+7.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ALU_Control..
+Finding unused cells or wires in module \ALU_unit..
+Finding unused cells or wires in module \Adder..
+Finding unused cells or wires in module \Control_unit..
+Finding unused cells or wires in module \ImmGen..
+Finding unused cells or wires in module \Instruction_memory..
+Finding unused cells or wires in module \PCplus4..
+Finding unused cells or wires in module \ProgramCounter..
+Finding unused cells or wires in module \Reg_file..
+Finding unused cells or wires in module \data_memory..
+Finding unused cells or wires in module \mux1..
+Finding unused cells or wires in module \mux2..
+Finding unused cells or wires in module \mux3..
+Finding unused cells or wires in module \riscv_single_cycle..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+7.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ALU_Control.
+Optimizing module ALU_unit.
+Optimizing module Adder.
+Optimizing module Control_unit.
+Optimizing module ImmGen.
+Optimizing module Instruction_memory.
+Optimizing module PCplus4.
+Optimizing module ProgramCounter.
+Optimizing module Reg_file.
+Optimizing module data_memory.
+Optimizing module mux1.
+Optimizing module mux2.
+Optimizing module mux3.
+Optimizing module riscv_single_cycle.
+
+7.14.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.14.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ALU_Control..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \ALU_unit..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \Adder..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \Control_unit..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \ImmGen..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \Instruction_memory..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \PCplus4..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \ProgramCounter..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \Reg_file..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \data_memory..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \mux1..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \mux2..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \mux3..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \riscv_single_cycle..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~21 debug messages>
+
+7.14.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ALU_Control.
+  Optimizing cells in module \ALU_unit.
+  Optimizing cells in module \Adder.
+  Optimizing cells in module \Control_unit.
+  Optimizing cells in module \ImmGen.
+  Optimizing cells in module \Instruction_memory.
+  Optimizing cells in module \PCplus4.
+  Optimizing cells in module \ProgramCounter.
+  Optimizing cells in module \Reg_file.
+  Optimizing cells in module \data_memory.
+  Optimizing cells in module \mux1.
+  Optimizing cells in module \mux2.
+  Optimizing cells in module \mux3.
+  Optimizing cells in module \riscv_single_cycle.
+Performed a total of 0 changes.
+
+7.14.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ALU_Control'.
+Finding identical cells in module `\ALU_unit'.
+Finding identical cells in module `\Adder'.
+Finding identical cells in module `\Control_unit'.
+Finding identical cells in module `\ImmGen'.
+Finding identical cells in module `\Instruction_memory'.
+Finding identical cells in module `\PCplus4'.
+Finding identical cells in module `\ProgramCounter'.
+Finding identical cells in module `\Reg_file'.
+Finding identical cells in module `\data_memory'.
+Finding identical cells in module `\mux1'.
+Finding identical cells in module `\mux2'.
+Finding identical cells in module `\mux3'.
+Finding identical cells in module `\riscv_single_cycle'.
+Removed a total of 0 cells.
+
+7.14.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.14.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ALU_Control..
+Finding unused cells or wires in module \ALU_unit..
+Finding unused cells or wires in module \Adder..
+Finding unused cells or wires in module \Control_unit..
+Finding unused cells or wires in module \ImmGen..
+Finding unused cells or wires in module \Instruction_memory..
+Finding unused cells or wires in module \PCplus4..
+Finding unused cells or wires in module \ProgramCounter..
+Finding unused cells or wires in module \Reg_file..
+Finding unused cells or wires in module \data_memory..
+Finding unused cells or wires in module \mux1..
+Finding unused cells or wires in module \mux2..
+Finding unused cells or wires in module \mux3..
+Finding unused cells or wires in module \riscv_single_cycle..
+
+7.14.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ALU_Control.
+Optimizing module ALU_unit.
+Optimizing module Adder.
+Optimizing module Control_unit.
+Optimizing module ImmGen.
+Optimizing module Instruction_memory.
+Optimizing module PCplus4.
+Optimizing module ProgramCounter.
+Optimizing module Reg_file.
+Optimizing module data_memory.
+Optimizing module mux1.
+Optimizing module mux2.
+Optimizing module mux3.
+Optimizing module riscv_single_cycle.
+
+7.14.16. Finished OPT passes. (There is nothing left to do.)
+
+7.15. Executing MEMORY pass.
+
+7.15.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+7.15.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+7.15.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+7.15.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+7.15.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+7.15.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ALU_Control..
+Finding unused cells or wires in module \ALU_unit..
+Finding unused cells or wires in module \Adder..
+Finding unused cells or wires in module \Control_unit..
+Finding unused cells or wires in module \ImmGen..
+Finding unused cells or wires in module \Instruction_memory..
+Finding unused cells or wires in module \PCplus4..
+Finding unused cells or wires in module \ProgramCounter..
+Finding unused cells or wires in module \Reg_file..
+Finding unused cells or wires in module \data_memory..
+Finding unused cells or wires in module \mux1..
+Finding unused cells or wires in module \mux2..
+Finding unused cells or wires in module \mux3..
+Finding unused cells or wires in module \riscv_single_cycle..
+
+7.15.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+7.15.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+7.15.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ALU_Control..
+Finding unused cells or wires in module \ALU_unit..
+Finding unused cells or wires in module \Adder..
+Finding unused cells or wires in module \Control_unit..
+Finding unused cells or wires in module \ImmGen..
+Finding unused cells or wires in module \Instruction_memory..
+Finding unused cells or wires in module \PCplus4..
+Finding unused cells or wires in module \ProgramCounter..
+Finding unused cells or wires in module \Reg_file..
+Finding unused cells or wires in module \data_memory..
+Finding unused cells or wires in module \mux1..
+Finding unused cells or wires in module \mux2..
+Finding unused cells or wires in module \mux3..
+Finding unused cells or wires in module \riscv_single_cycle..
+
+7.15.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+7.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ALU_Control..
+Finding unused cells or wires in module \ALU_unit..
+Finding unused cells or wires in module \Adder..
+Finding unused cells or wires in module \Control_unit..
+Finding unused cells or wires in module \ImmGen..
+Finding unused cells or wires in module \Instruction_memory..
+Finding unused cells or wires in module \PCplus4..
+Finding unused cells or wires in module \ProgramCounter..
+Finding unused cells or wires in module \Reg_file..
+Finding unused cells or wires in module \data_memory..
+Finding unused cells or wires in module \mux1..
+Finding unused cells or wires in module \mux2..
+Finding unused cells or wires in module \mux3..
+Finding unused cells or wires in module \riscv_single_cycle..
+
+7.17. Executing OPT pass (performing simple optimizations).
+
+7.17.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ALU_Control.
+Optimizing module ALU_unit.
+<suppressed ~2 debug messages>
+Optimizing module Adder.
+Optimizing module Control_unit.
+<suppressed ~5 debug messages>
+Optimizing module ImmGen.
+Optimizing module Instruction_memory.
+<suppressed ~4 debug messages>
+Optimizing module PCplus4.
+<suppressed ~1 debug messages>
+Optimizing module ProgramCounter.
+Optimizing module Reg_file.
+<suppressed ~2 debug messages>
+Optimizing module data_memory.
+<suppressed ~3 debug messages>
+Optimizing module mux1.
+Optimizing module mux2.
+Optimizing module mux3.
+Optimizing module riscv_single_cycle.
+<suppressed ~1 debug messages>
+
+7.17.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ALU_Control'.
+Finding identical cells in module `\ALU_unit'.
+Finding identical cells in module `\Adder'.
+Finding identical cells in module `\Control_unit'.
+Finding identical cells in module `\ImmGen'.
+Finding identical cells in module `\Instruction_memory'.
+Finding identical cells in module `\PCplus4'.
+Finding identical cells in module `\ProgramCounter'.
+Finding identical cells in module `\Reg_file'.
+Finding identical cells in module `\data_memory'.
+Finding identical cells in module `\mux1'.
+Finding identical cells in module `\mux2'.
+Finding identical cells in module `\mux3'.
+Finding identical cells in module `\riscv_single_cycle'.
+Removed a total of 0 cells.
+
+7.17.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.17.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ALU_Control..
+Finding unused cells or wires in module \ALU_unit..
+Finding unused cells or wires in module \Adder..
+Finding unused cells or wires in module \Control_unit..
+Finding unused cells or wires in module \ImmGen..
+Finding unused cells or wires in module \Instruction_memory..
+Finding unused cells or wires in module \PCplus4..
+Finding unused cells or wires in module \ProgramCounter..
+Finding unused cells or wires in module \Reg_file..
+Finding unused cells or wires in module \data_memory..
+Finding unused cells or wires in module \mux1..
+Finding unused cells or wires in module \mux2..
+Finding unused cells or wires in module \mux3..
+Finding unused cells or wires in module \riscv_single_cycle..
+Removed 2 unused cells and 16 unused wires.
+<suppressed ~7 debug messages>
+
+7.17.5. Finished fast OPT passes.
+
+7.18. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+7.19. Executing OPT pass (performing simple optimizations).
+
+7.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ALU_Control.
+Optimizing module ALU_unit.
+Optimizing module Adder.
+Optimizing module Control_unit.
+Optimizing module ImmGen.
+Optimizing module Instruction_memory.
+Optimizing module PCplus4.
+Optimizing module ProgramCounter.
+Optimizing module Reg_file.
+Optimizing module data_memory.
+Optimizing module mux1.
+Optimizing module mux2.
+Optimizing module mux3.
+Optimizing module riscv_single_cycle.
+
+7.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ALU_Control'.
+Finding identical cells in module `\ALU_unit'.
+Finding identical cells in module `\Adder'.
+Finding identical cells in module `\Control_unit'.
+Finding identical cells in module `\ImmGen'.
+Finding identical cells in module `\Instruction_memory'.
+Finding identical cells in module `\PCplus4'.
+Finding identical cells in module `\ProgramCounter'.
+Finding identical cells in module `\Reg_file'.
+Finding identical cells in module `\data_memory'.
+Finding identical cells in module `\mux1'.
+Finding identical cells in module `\mux2'.
+Finding identical cells in module `\mux3'.
+Finding identical cells in module `\riscv_single_cycle'.
+Removed a total of 0 cells.
+
+7.19.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ALU_Control..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \ALU_unit..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \Adder..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \Control_unit..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \ImmGen..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \Instruction_memory..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \PCplus4..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \ProgramCounter..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \Reg_file..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \data_memory..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \mux1..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \mux2..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \mux3..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \riscv_single_cycle..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~13 debug messages>
+
+7.19.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ALU_Control.
+  Optimizing cells in module \ALU_unit.
+  Optimizing cells in module \Adder.
+  Optimizing cells in module \Control_unit.
+  Optimizing cells in module \ImmGen.
+    Consolidated identical input bits for $pmux cell $procmux$166:
+      Old ports: A=0, B={ \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31:20] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31:25] \instruction [11:7] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [7] \instruction [30:25] \instruction [11:8] 1'0 \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [19:12] \instruction [20] \instruction [30:21] 1'0 }, Y=\ImmExt
+      New ports: A=21'000000000000000000000, B={ \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31:20] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31:25] \instruction [11:7] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [31] \instruction [7] \instruction [30:25] \instruction [11:8] 1'0 \instruction [31] \instruction [19:12] \instruction [20] \instruction [30:21] 1'0 }, Y=\ImmExt [20:0]
+      New connections: \ImmExt [31:21] = { \ImmExt [20] \ImmExt [20] \ImmExt [20] \ImmExt [20] \ImmExt [20] \ImmExt [20] \ImmExt [20] \ImmExt [20] \ImmExt [20] \ImmExt [20] \ImmExt [20] }
+  Optimizing cells in module \ImmGen.
+  Optimizing cells in module \Instruction_memory.
+    Consolidated identical input bits for $mux cell $memory\I_mem$rdmux[0][5][0]$1288:
+      Old ports: A=13'0101000000101, B=13'1010000001001, Y=$auto$wreduce.cc:514:run$2223 [12:0]
+      New ports: A=2'01, B=2'10, Y=$auto$wreduce.cc:514:run$2223 [3:2]
+      New connections: { $auto$wreduce.cc:514:run$2223 [12:4] $auto$wreduce.cc:514:run$2223 [1:0] } = { $auto$wreduce.cc:514:run$2223 [3:2] $auto$wreduce.cc:514:run$2223 [3:2] 7'0000001 }
+    Consolidated identical input bits for $mux cell $memory\I_mem$rdmux[0][5][1]$1291:
+      Old ports: A=14'00001001001111, B=14'10000111010011, Y=$memory\I_mem$rdmux[0][4][0]$b$1242
+      New ports: A=2'01, B=2'10, Y={ $memory\I_mem$rdmux[0][4][0]$b$1242 [4] $memory\I_mem$rdmux[0][4][0]$b$1242 [2] }
+      New connections: { $memory\I_mem$rdmux[0][4][0]$b$1242 [13:5] $memory\I_mem$rdmux[0][4][0]$b$1242 [3] $memory\I_mem$rdmux[0][4][0]$b$1242 [1:0] } = { $memory\I_mem$rdmux[0][4][0]$b$1242 [4] 3'000 $memory\I_mem$rdmux[0][4][0]$b$1242 [2] $memory\I_mem$rdmux[0][4][0]$b$1242 [4] $memory\I_mem$rdmux[0][4][0]$b$1242 [4] 2'10 $memory\I_mem$rdmux[0][4][0]$b$1242 [2] 2'11 }
+    Consolidated identical input bits for $mux cell $memory\I_mem$rdmux[0][5][2]$1294:
+      Old ports: A=11'10000100010, B=11'00000110100, Y=$auto$wreduce.cc:514:run$2224 [10:0]
+      New ports: A=2'01, B=2'10, Y=$auto$wreduce.cc:514:run$2224 [2:1]
+      New connections: { $auto$wreduce.cc:514:run$2224 [10:3] $auto$wreduce.cc:514:run$2224 [0] } = { $auto$wreduce.cc:514:run$2224 [1] 5'00001 $auto$wreduce.cc:514:run$2224 [2] 2'00 }
+  Optimizing cells in module \Instruction_memory.
+    Consolidated identical input bits for $mux cell $memory\I_mem$rdmux[0][4][0]$1240:
+      Old ports: A={ 1'0 $auto$wreduce.cc:514:run$2223 [12:0] }, B=$memory\I_mem$rdmux[0][4][0]$b$1242, Y=$memory\I_mem$rdmux[0][3][0]$a$1217
+      New ports: A={ $auto$wreduce.cc:514:run$2223 [2] $auto$wreduce.cc:514:run$2223 [3] 1'0 $auto$wreduce.cc:514:run$2223 [3:2] 1'0 }, B={ 2'00 $memory\I_mem$rdmux[0][4][0]$b$1242 [4] $memory\I_mem$rdmux[0][4][0]$b$1242 [2] $memory\I_mem$rdmux[0][4][0]$b$1242 [2] 1'1 }, Y={ $memory\I_mem$rdmux[0][3][0]$a$1217 [11:10] $memory\I_mem$rdmux[0][3][0]$a$1217 [4:1] }
+      New connections: { $memory\I_mem$rdmux[0][3][0]$a$1217 [13:12] $memory\I_mem$rdmux[0][3][0]$a$1217 [9:5] $memory\I_mem$rdmux[0][3][0]$a$1217 [0] } = { $memory\I_mem$rdmux[0][3][0]$a$1217 [4] $memory\I_mem$rdmux[0][3][0]$a$1217 [10] $memory\I_mem$rdmux[0][3][0]$a$1217 [2] $memory\I_mem$rdmux[0][3][0]$a$1217 [4] $memory\I_mem$rdmux[0][3][0]$a$1217 [4] $memory\I_mem$rdmux[0][3][0]$a$1217 [1] 2'01 }
+  Optimizing cells in module \Instruction_memory.
+    Consolidated identical input bits for $mux cell $memory\I_mem$rdmux[0][3][0]$1216:
+      Old ports: A=$memory\I_mem$rdmux[0][3][0]$a$1217, B={ 3'000 $auto$wreduce.cc:514:run$2224 [10:0] }, Y={ \instruction_out [30] \instruction_out [24:20] \instruction_out [16:15] \instruction_out [13] \instruction_out [9:7] \instruction_out [5:4] }
+      New ports: A={ $memory\I_mem$rdmux[0][3][0]$a$1217 [10] $memory\I_mem$rdmux[0][3][0]$a$1217 [11:10] $memory\I_mem$rdmux[0][3][0]$a$1217 [2] $memory\I_mem$rdmux[0][3][0]$a$1217 [4] $memory\I_mem$rdmux[0][3][0]$a$1217 [1] 1'0 $memory\I_mem$rdmux[0][3][0]$a$1217 [4:1] 1'1 }, B={ 2'00 $auto$wreduce.cc:514:run$2224 [1] 4'0001 $auto$wreduce.cc:514:run$2224 [2] 1'0 $auto$wreduce.cc:514:run$2224 [2:1] 1'0 }, Y={ \instruction_out [24:21] \instruction_out [16:15] \instruction_out [13] \instruction_out [9:7] \instruction_out [5:4] }
+      New connections: { \instruction_out [30] \instruction_out [20] } = { \instruction_out [16] \instruction_out [16] }
+  Optimizing cells in module \Instruction_memory.
+  Optimizing cells in module \PCplus4.
+  Optimizing cells in module \ProgramCounter.
+  Optimizing cells in module \Reg_file.
+  Optimizing cells in module \data_memory.
+  Optimizing cells in module \mux1.
+  Optimizing cells in module \mux2.
+  Optimizing cells in module \mux3.
+  Optimizing cells in module \riscv_single_cycle.
+Performed a total of 6 changes.
+
+7.19.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ALU_Control'.
+Finding identical cells in module `\ALU_unit'.
+Finding identical cells in module `\Adder'.
+Finding identical cells in module `\Control_unit'.
+Finding identical cells in module `\ImmGen'.
+Finding identical cells in module `\Instruction_memory'.
+<suppressed ~6 debug messages>
+Finding identical cells in module `\PCplus4'.
+Finding identical cells in module `\ProgramCounter'.
+Finding identical cells in module `\Reg_file'.
+Finding identical cells in module `\data_memory'.
+Finding identical cells in module `\mux1'.
+Finding identical cells in module `\mux2'.
+Finding identical cells in module `\mux3'.
+Finding identical cells in module `\riscv_single_cycle'.
+Removed a total of 2 cells.
+
+7.19.6. Executing OPT_SHARE pass.
+    Found cells that share an operand and can be merged by moving the $pmux $procmux$110 in front of them:
+        $auto$alumacc.cc:495:replace_alu$2244
+        $auto$alumacc.cc:495:replace_alu$2241
+
+7.19.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.19.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ALU_Control..
+Finding unused cells or wires in module \ALU_unit..
+Finding unused cells or wires in module \Adder..
+Finding unused cells or wires in module \Control_unit..
+Finding unused cells or wires in module \ImmGen..
+Finding unused cells or wires in module \Instruction_memory..
+Finding unused cells or wires in module \PCplus4..
+Finding unused cells or wires in module \ProgramCounter..
+Finding unused cells or wires in module \Reg_file..
+Finding unused cells or wires in module \data_memory..
+Finding unused cells or wires in module \mux1..
+Finding unused cells or wires in module \mux2..
+Finding unused cells or wires in module \mux3..
+Finding unused cells or wires in module \riscv_single_cycle..
+Removed 0 unused cells and 8 unused wires.
+<suppressed ~2 debug messages>
+
+7.19.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ALU_Control.
+Optimizing module ALU_unit.
+<suppressed ~1 debug messages>
+Optimizing module Adder.
+Optimizing module Control_unit.
+Optimizing module ImmGen.
+Optimizing module Instruction_memory.
+Optimizing module PCplus4.
+Optimizing module ProgramCounter.
+Optimizing module Reg_file.
+Optimizing module data_memory.
+Optimizing module mux1.
+Optimizing module mux2.
+Optimizing module mux3.
+Optimizing module riscv_single_cycle.
+
+7.19.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.19.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ALU_Control..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \ALU_unit..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \Adder..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \Control_unit..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \ImmGen..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \Instruction_memory..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \PCplus4..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \ProgramCounter..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \Reg_file..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \data_memory..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \mux1..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \mux2..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \mux3..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \riscv_single_cycle..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~15 debug messages>
+
+7.19.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ALU_Control.
+  Optimizing cells in module \ALU_unit.
+    New ctrl vector for $pmux cell $procmux$110: { $procmux$117_CMP $procmux$116_CMP $auto$opt_reduce.cc:137:opt_pmux$2264 $procmux$113_CMP $procmux$112_CMP $procmux$111_CMP }
+  Optimizing cells in module \ALU_unit.
+  Optimizing cells in module \Adder.
+  Optimizing cells in module \Control_unit.
+  Optimizing cells in module \ImmGen.
+  Optimizing cells in module \Instruction_memory.
+    Consolidated identical input bits for $mux cell $memory\I_mem$rdmux[0][4][0]$1240:
+      Old ports: A={ $auto$wreduce.cc:514:run$2223 [11] $auto$wreduce.cc:514:run$2223 [12] 1'0 $auto$wreduce.cc:514:run$2223 [12:11] 1'0 }, B={ 2'00 $auto$wreduce.cc:514:run$2223 [12:11] $auto$wreduce.cc:514:run$2223 [11] 1'1 }, Y={ $memory\I_mem$rdmux[0][3][0]$a$1217 [11] $memory\I_mem$rdmux[0][3][0]$a$1217 [12] $memory\I_mem$rdmux[0][3][0]$a$1217 [13] $memory\I_mem$rdmux[0][3][0]$a$1217 [3] $memory\I_mem$rdmux[0][3][0]$a$1217 [9] $memory\I_mem$rdmux[0][3][0]$a$1217 [6] }
+      New ports: A={ $auto$wreduce.cc:514:run$2223 [11] $auto$wreduce.cc:514:run$2223 [12] 1'0 $auto$wreduce.cc:514:run$2223 [12] 1'0 }, B={ 2'00 $auto$wreduce.cc:514:run$2223 [12:11] 1'1 }, Y={ $memory\I_mem$rdmux[0][3][0]$a$1217 [11] $memory\I_mem$rdmux[0][3][0]$a$1217 [12] $memory\I_mem$rdmux[0][3][0]$a$1217 [13] $memory\I_mem$rdmux[0][3][0]$a$1217 [3] $memory\I_mem$rdmux[0][3][0]$a$1217 [6] }
+      New connections: $memory\I_mem$rdmux[0][3][0]$a$1217 [9] = $auto$wreduce.cc:514:run$2223 [11]
+  Optimizing cells in module \Instruction_memory.
+  Optimizing cells in module \PCplus4.
+  Optimizing cells in module \ProgramCounter.
+  Optimizing cells in module \Reg_file.
+  Optimizing cells in module \data_memory.
+  Optimizing cells in module \mux1.
+  Optimizing cells in module \mux2.
+  Optimizing cells in module \mux3.
+  Optimizing cells in module \riscv_single_cycle.
+Performed a total of 2 changes.
+
+7.19.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ALU_Control'.
+Finding identical cells in module `\ALU_unit'.
+Finding identical cells in module `\Adder'.
+Finding identical cells in module `\Control_unit'.
+Finding identical cells in module `\ImmGen'.
+Finding identical cells in module `\Instruction_memory'.
+Finding identical cells in module `\PCplus4'.
+Finding identical cells in module `\ProgramCounter'.
+Finding identical cells in module `\Reg_file'.
+Finding identical cells in module `\data_memory'.
+Finding identical cells in module `\mux1'.
+Finding identical cells in module `\mux2'.
+Finding identical cells in module `\mux3'.
+Finding identical cells in module `\riscv_single_cycle'.
+Removed a total of 0 cells.
+
+7.19.14. Executing OPT_SHARE pass.
+
+7.19.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.19.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ALU_Control..
+Finding unused cells or wires in module \ALU_unit..
+Finding unused cells or wires in module \Adder..
+Finding unused cells or wires in module \Control_unit..
+Finding unused cells or wires in module \ImmGen..
+Finding unused cells or wires in module \Instruction_memory..
+Finding unused cells or wires in module \PCplus4..
+Finding unused cells or wires in module \ProgramCounter..
+Finding unused cells or wires in module \Reg_file..
+Finding unused cells or wires in module \data_memory..
+Finding unused cells or wires in module \mux1..
+Finding unused cells or wires in module \mux2..
+Finding unused cells or wires in module \mux3..
+Finding unused cells or wires in module \riscv_single_cycle..
+
+7.19.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ALU_Control.
+Optimizing module ALU_unit.
+Optimizing module Adder.
+Optimizing module Control_unit.
+Optimizing module ImmGen.
+Optimizing module Instruction_memory.
+Optimizing module PCplus4.
+Optimizing module ProgramCounter.
+Optimizing module Reg_file.
+Optimizing module data_memory.
+Optimizing module mux1.
+Optimizing module mux2.
+Optimizing module mux3.
+Optimizing module riscv_single_cycle.
+
+7.19.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.19.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ALU_Control..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \ALU_unit..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \Adder..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \Control_unit..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \ImmGen..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \Instruction_memory..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \PCplus4..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \ProgramCounter..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \Reg_file..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \data_memory..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \mux1..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \mux2..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \mux3..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \riscv_single_cycle..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~15 debug messages>
+
+7.19.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ALU_Control.
+  Optimizing cells in module \ALU_unit.
+  Optimizing cells in module \Adder.
+  Optimizing cells in module \Control_unit.
+  Optimizing cells in module \ImmGen.
+  Optimizing cells in module \Instruction_memory.
+  Optimizing cells in module \PCplus4.
+  Optimizing cells in module \ProgramCounter.
+  Optimizing cells in module \Reg_file.
+  Optimizing cells in module \data_memory.
+  Optimizing cells in module \mux1.
+  Optimizing cells in module \mux2.
+  Optimizing cells in module \mux3.
+  Optimizing cells in module \riscv_single_cycle.
+Performed a total of 0 changes.
+
+7.19.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ALU_Control'.
+Finding identical cells in module `\ALU_unit'.
+Finding identical cells in module `\Adder'.
+Finding identical cells in module `\Control_unit'.
+Finding identical cells in module `\ImmGen'.
+Finding identical cells in module `\Instruction_memory'.
+Finding identical cells in module `\PCplus4'.
+Finding identical cells in module `\ProgramCounter'.
+Finding identical cells in module `\Reg_file'.
+Finding identical cells in module `\data_memory'.
+Finding identical cells in module `\mux1'.
+Finding identical cells in module `\mux2'.
+Finding identical cells in module `\mux3'.
+Finding identical cells in module `\riscv_single_cycle'.
+Removed a total of 0 cells.
+
+7.19.22. Executing OPT_SHARE pass.
+
+7.19.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.19.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ALU_Control..
+Finding unused cells or wires in module \ALU_unit..
+Finding unused cells or wires in module \Adder..
+Finding unused cells or wires in module \Control_unit..
+Finding unused cells or wires in module \ImmGen..
+Finding unused cells or wires in module \Instruction_memory..
+Finding unused cells or wires in module \PCplus4..
+Finding unused cells or wires in module \ProgramCounter..
+Finding unused cells or wires in module \Reg_file..
+Finding unused cells or wires in module \data_memory..
+Finding unused cells or wires in module \mux1..
+Finding unused cells or wires in module \mux2..
+Finding unused cells or wires in module \mux3..
+Finding unused cells or wires in module \riscv_single_cycle..
+
+7.19.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ALU_Control.
+Optimizing module ALU_unit.
+Optimizing module Adder.
+Optimizing module Control_unit.
+Optimizing module ImmGen.
+Optimizing module Instruction_memory.
+Optimizing module PCplus4.
+Optimizing module ProgramCounter.
+Optimizing module Reg_file.
+Optimizing module data_memory.
+Optimizing module mux1.
+Optimizing module mux2.
+Optimizing module mux3.
+Optimizing module riscv_single_cycle.
+
+7.19.26. Finished OPT passes. (There is nothing left to do.)
+
+7.20. Executing TECHMAP pass (map to technology primitives).
+
+7.20.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+7.20.2. Continuing TECHMAP pass.
+Using template $paramod$fbc7873bff55778c0b3173955b7e4bce1d9d6834\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000100000 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $dffe.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $adffe.
+Using template $paramod$b1b84ea6577090e4343ab204585f770b9ac9f33b\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $adff.
+Using template $paramod$44a13d10af618e7fbe7b9aad2f6151ffcee1e2fa\_90_alu for cells of type $alu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000011110 for cells of type $lcu.
+Using template $paramod$cbe5e4ee6c98c32f05e498a8db103f4b6491f459\_90_pmux for cells of type $pmux.
+Using template $paramod$97565c3687be688407d1272a293bd9d0ae6852dc\_90_pmux for cells of type $pmux.
+Using template $paramod$c96def1cdcef2eee3c62e5dfb7ba2dd09c9f74dd\_90_pmux for cells of type $pmux.
+Running "alumacc" on wrapper $extern:wrap:$neg:A_SIGNED=0:A_WIDTH=32:Y_WIDTH=32:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$neg:A_SIGNED=0:A_WIDTH=32:Y_WIDTH=32:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$neg:A_SIGNED=0:A_WIDTH=32:Y_WIDTH=32:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $paramod$2653f68ddb8eab7b1907b4a20767b72a824a7a36\_90_alu for cells of type $alu.
+Using template $paramod$c6baa65225090ac0a120feab1b920965244aa496\_90_alu for cells of type $alu.
+Using template $paramod$57f63e8a3282e053be0430389b09fa050ac7dca0\_90_pmux for cells of type $pmux.
+No more expansions possible.
+<suppressed ~2135 debug messages>
+
+7.21. Executing OPT pass (performing simple optimizations).
+
+7.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ALU_Control.
+<suppressed ~84 debug messages>
+Optimizing module ALU_unit.
+<suppressed ~435 debug messages>
+Optimizing module Adder.
+<suppressed ~36 debug messages>
+Optimizing module Control_unit.
+<suppressed ~57 debug messages>
+Optimizing module ImmGen.
+<suppressed ~46 debug messages>
+Optimizing module Instruction_memory.
+<suppressed ~3 debug messages>
+Optimizing module PCplus4.
+<suppressed ~167 debug messages>
+Optimizing module ProgramCounter.
+Optimizing module Reg_file.
+<suppressed ~519 debug messages>
+Optimizing module data_memory.
+Optimizing module mux1.
+Optimizing module mux2.
+Optimizing module mux3.
+Optimizing module riscv_single_cycle.
+<suppressed ~126 debug messages>
+
+7.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ALU_Control'.
+<suppressed ~123 debug messages>
+Finding identical cells in module `\ALU_unit'.
+<suppressed ~231 debug messages>
+Finding identical cells in module `\Adder'.
+Finding identical cells in module `\Control_unit'.
+<suppressed ~120 debug messages>
+Finding identical cells in module `\ImmGen'.
+<suppressed ~201 debug messages>
+Finding identical cells in module `\Instruction_memory'.
+Finding identical cells in module `\PCplus4'.
+<suppressed ~3 debug messages>
+Finding identical cells in module `\ProgramCounter'.
+Finding identical cells in module `\Reg_file'.
+<suppressed ~1299 debug messages>
+Finding identical cells in module `\data_memory'.
+Finding identical cells in module `\mux1'.
+Finding identical cells in module `\mux2'.
+Finding identical cells in module `\mux3'.
+Finding identical cells in module `\riscv_single_cycle'.
+<suppressed ~36 debug messages>
+Removed a total of 671 cells.
+
+7.21.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.21.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ALU_Control..
+Finding unused cells or wires in module \ALU_unit..
+Finding unused cells or wires in module \Adder..
+Finding unused cells or wires in module \Control_unit..
+Finding unused cells or wires in module \ImmGen..
+Finding unused cells or wires in module \Instruction_memory..
+Finding unused cells or wires in module \PCplus4..
+Finding unused cells or wires in module \ProgramCounter..
+Finding unused cells or wires in module \Reg_file..
+Finding unused cells or wires in module \data_memory..
+Finding unused cells or wires in module \mux1..
+Finding unused cells or wires in module \mux2..
+Finding unused cells or wires in module \mux3..
+Finding unused cells or wires in module \riscv_single_cycle..
+Removed 225 unused cells and 1736 unused wires.
+<suppressed ~233 debug messages>
+
+7.21.5. Finished fast OPT passes.
+
+7.22. Executing ABC pass (technology mapping using ABC).
+
+7.22.1. Extracting gate netlist of module `\ALU_Control' to `<abc-temp-dir>/input.blif'..
+Extracted 64 gates and 72 wires to a netlist network with 6 inputs and 3 outputs.
+
+7.22.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+7.22.1.2. Re-integrating ABC results.
+ABC RESULTS:            ANDNOT cells:       16
+ABC RESULTS:              NAND cells:        2
+ABC RESULTS:               NOR cells:        3
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:                OR cells:       21
+ABC RESULTS:             ORNOT cells:        5
+ABC RESULTS:        internal signals:       63
+ABC RESULTS:           input signals:        6
+ABC RESULTS:          output signals:        3
+Removing temp directory.
+
+7.22.2. Extracting gate netlist of module `\ALU_unit' to `<abc-temp-dir>/input.blif'..
+Extracted 985 gates and 1054 wires to a netlist network with 68 inputs and 33 outputs.
+
+7.22.2.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+7.22.2.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       42
+ABC RESULTS:            ANDNOT cells:      378
+ABC RESULTS:               MUX cells:       31
+ABC RESULTS:              NAND cells:       30
+ABC RESULTS:               NOR cells:       29
+ABC RESULTS:               NOT cells:       45
+ABC RESULTS:                OR cells:      190
+ABC RESULTS:             ORNOT cells:       71
+ABC RESULTS:              XNOR cells:       49
+ABC RESULTS:               XOR cells:       77
+ABC RESULTS:        internal signals:      953
+ABC RESULTS:           input signals:       68
+ABC RESULTS:          output signals:       33
+Removing temp directory.
+
+7.22.3. Extracting gate netlist of module `\Adder' to `<abc-temp-dir>/input.blif'..
+Extracted 220 gates and 284 wires to a netlist network with 64 inputs and 32 outputs.
+
+7.22.3.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+7.22.3.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       13
+ABC RESULTS:            ANDNOT cells:       47
+ABC RESULTS:              NAND cells:       18
+ABC RESULTS:               NOR cells:       28
+ABC RESULTS:                OR cells:       43
+ABC RESULTS:             ORNOT cells:        8
+ABC RESULTS:              XNOR cells:       34
+ABC RESULTS:               XOR cells:       29
+ABC RESULTS:        internal signals:      188
+ABC RESULTS:           input signals:       64
+ABC RESULTS:          output signals:       32
+Removing temp directory.
+
+7.22.4. Extracting gate netlist of module `\Control_unit' to `<abc-temp-dir>/input.blif'..
+Extracted 48 gates and 56 wires to a netlist network with 7 inputs and 7 outputs.
+
+7.22.4.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+7.22.4.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        3
+ABC RESULTS:            ANDNOT cells:       10
+ABC RESULTS:              NAND cells:        1
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:                OR cells:       14
+ABC RESULTS:             ORNOT cells:        4
+ABC RESULTS:        internal signals:       42
+ABC RESULTS:           input signals:        7
+ABC RESULTS:          output signals:        7
+Removing temp directory.
+
+7.22.5. Extracting gate netlist of module `\ImmGen' to `<abc-temp-dir>/input.blif'..
+Extracted 167 gates and 200 wires to a netlist network with 32 inputs and 21 outputs.
+
+7.22.5.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+7.22.5.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        4
+ABC RESULTS:            ANDNOT cells:      101
+ABC RESULTS:              NAND cells:        3
+ABC RESULTS:                OR cells:       27
+ABC RESULTS:             ORNOT cells:       19
+ABC RESULTS:        internal signals:      147
+ABC RESULTS:           input signals:       32
+ABC RESULTS:          output signals:       21
+Removing temp directory.
+
+7.22.6. Extracting gate netlist of module `\Instruction_memory' to `<abc-temp-dir>/input.blif'..
+Extracted 16 gates and 20 wires to a netlist network with 3 inputs and 11 outputs.
+
+7.22.6.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+7.22.6.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        1
+ABC RESULTS:            ANDNOT cells:        6
+ABC RESULTS:               MUX cells:        3
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:               NOT cells:        2
+ABC RESULTS:                OR cells:        1
+ABC RESULTS:              XNOR cells:        2
+ABC RESULTS:        internal signals:        6
+ABC RESULTS:           input signals:        3
+ABC RESULTS:          output signals:       11
+Removing temp directory.
+
+7.22.7. Extracting gate netlist of module `\PCplus4' to `<abc-temp-dir>/input.blif'..
+Extracted 79 gates and 109 wires to a netlist network with 30 inputs and 30 outputs.
+
+7.22.7.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+7.22.7.2. Re-integrating ABC results.
+ABC RESULTS:            ANDNOT cells:       14
+ABC RESULTS:              NAND cells:       14
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:                OR cells:       21
+ABC RESULTS:              XNOR cells:       14
+ABC RESULTS:               XOR cells:       15
+ABC RESULTS:        internal signals:       49
+ABC RESULTS:           input signals:       30
+ABC RESULTS:          output signals:       30
+Removing temp directory.
+
+7.22.8. Extracting gate netlist of module `\ProgramCounter' to `<abc-temp-dir>/input.blif'..
+Extracted 0 gates and 0 wires to a netlist network with 0 inputs and 0 outputs.
+Don't call ABC as there is nothing to map.
+Removing temp directory.
+
+7.22.9. Extracting gate netlist of module `\Reg_file' to `<abc-temp-dir>/input.blif'..
+Extracted 4266 gates and 5275 wires to a netlist network with 1008 inputs and 95 outputs.
+
+7.22.9.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+7.22.9.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:            ANDNOT cells:     2271
+ABC RESULTS:               MUX cells:       64
+ABC RESULTS:              NAND cells:       14
+ABC RESULTS:               NOT cells:       65
+ABC RESULTS:                OR cells:     1761
+ABC RESULTS:             ORNOT cells:       12
+ABC RESULTS:        internal signals:     4172
+ABC RESULTS:           input signals:     1008
+ABC RESULTS:          output signals:       95
+Removing temp directory.
+
+7.22.10. Extracting gate netlist of module `\data_memory' to `<abc-temp-dir>/input.blif'..
+Extracted 2210 gates and 4269 wires to a netlist network with 2058 inputs and 96 outputs.
+
+7.22.10.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+7.22.10.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        1
+ABC RESULTS:            ANDNOT cells:       96
+ABC RESULTS:               MUX cells:     2016
+ABC RESULTS:              NAND cells:        2
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:               NOT cells:        6
+ABC RESULTS:                OR cells:       82
+ABC RESULTS:             ORNOT cells:        5
+ABC RESULTS:        internal signals:     2115
+ABC RESULTS:           input signals:     2058
+ABC RESULTS:          output signals:       96
+Removing temp directory.
+
+7.22.11. Extracting gate netlist of module `\mux1' to `<abc-temp-dir>/input.blif'..
+Extracted 32 gates and 97 wires to a netlist network with 65 inputs and 32 outputs.
+
+7.22.11.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+7.22.11.2. Re-integrating ABC results.
+ABC RESULTS:               MUX cells:       32
+ABC RESULTS:        internal signals:        0
+ABC RESULTS:           input signals:       65
+ABC RESULTS:          output signals:       32
+Removing temp directory.
+
+7.22.12. Extracting gate netlist of module `\mux2' to `<abc-temp-dir>/input.blif'..
+Extracted 32 gates and 97 wires to a netlist network with 65 inputs and 32 outputs.
+
+7.22.12.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+7.22.12.2. Re-integrating ABC results.
+ABC RESULTS:               MUX cells:       32
+ABC RESULTS:        internal signals:        0
+ABC RESULTS:           input signals:       65
+ABC RESULTS:          output signals:       32
+Removing temp directory.
+
+7.22.13. Extracting gate netlist of module `\mux3' to `<abc-temp-dir>/input.blif'..
+Extracted 32 gates and 97 wires to a netlist network with 65 inputs and 32 outputs.
+
+7.22.13.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+7.22.13.2. Re-integrating ABC results.
+ABC RESULTS:               MUX cells:       32
+ABC RESULTS:        internal signals:        0
+ABC RESULTS:           input signals:       65
+ABC RESULTS:          output signals:       32
+Removing temp directory.
+
+7.22.14. Extracting gate netlist of module `\riscv_single_cycle' to `<abc-temp-dir>/input.blif'..
+Extracted 319 gates and 460 wires to a netlist network with 140 inputs and 34 outputs.
+
+7.22.14.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+7.22.14.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       13
+ABC RESULTS:            ANDNOT cells:       54
+ABC RESULTS:               MUX cells:       34
+ABC RESULTS:              NAND cells:       21
+ABC RESULTS:               NOR cells:       30
+ABC RESULTS:               NOT cells:        3
+ABC RESULTS:                OR cells:       79
+ABC RESULTS:             ORNOT cells:       12
+ABC RESULTS:              XNOR cells:       34
+ABC RESULTS:               XOR cells:       28
+ABC RESULTS:        internal signals:      286
+ABC RESULTS:           input signals:      140
+ABC RESULTS:          output signals:       34
+Removing temp directory.
+
+7.23. Executing OPT pass (performing simple optimizations).
+
+7.23.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ALU_Control.
+Optimizing module ALU_unit.
+Optimizing module Adder.
+Optimizing module Control_unit.
+Optimizing module ImmGen.
+Optimizing module Instruction_memory.
+Optimizing module PCplus4.
+Optimizing module ProgramCounter.
+Optimizing module Reg_file.
+Optimizing module data_memory.
+<suppressed ~992 debug messages>
+Optimizing module mux1.
+Optimizing module mux2.
+Optimizing module mux3.
+Optimizing module riscv_single_cycle.
+<suppressed ~30 debug messages>
+
+7.23.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ALU_Control'.
+Finding identical cells in module `\ALU_unit'.
+Finding identical cells in module `\Adder'.
+Finding identical cells in module `\Control_unit'.
+Finding identical cells in module `\ImmGen'.
+Finding identical cells in module `\Instruction_memory'.
+Finding identical cells in module `\PCplus4'.
+Finding identical cells in module `\ProgramCounter'.
+Finding identical cells in module `\Reg_file'.
+Finding identical cells in module `\data_memory'.
+Finding identical cells in module `\mux1'.
+Finding identical cells in module `\mux2'.
+Finding identical cells in module `\mux3'.
+Finding identical cells in module `\riscv_single_cycle'.
+Removed a total of 0 cells.
+
+7.23.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.23.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ALU_Control..
+Finding unused cells or wires in module \ALU_unit..
+Finding unused cells or wires in module \Adder..
+Finding unused cells or wires in module \Control_unit..
+Finding unused cells or wires in module \ImmGen..
+Finding unused cells or wires in module \Instruction_memory..
+Finding unused cells or wires in module \PCplus4..
+Finding unused cells or wires in module \ProgramCounter..
+Finding unused cells or wires in module \Reg_file..
+Finding unused cells or wires in module \data_memory..
+Finding unused cells or wires in module \mux1..
+Finding unused cells or wires in module \mux2..
+Finding unused cells or wires in module \mux3..
+Finding unused cells or wires in module \riscv_single_cycle..
+Removed 4 unused cells and 5373 unused wires.
+<suppressed ~21 debug messages>
+
+7.23.5. Finished fast OPT passes.
+
+7.24. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `riscv_single_cycle'. Setting top module to riscv_single_cycle.
+
+7.24.1. Analyzing design hierarchy..
+Top module:  \riscv_single_cycle
+Used module:     \ALU_unit
+Used module:     \ALU_Control
+Used module:     \mux1
+Used module:     \Adder
+Used module:     \Control_unit
+Used module:     \data_memory
+Used module:     \ImmGen
+Used module:     \Instruction_memory
+Used module:     \mux2
+Used module:     \ProgramCounter
+Used module:     \PCplus4
+Used module:     \Reg_file
+Used module:     \mux3
+
+7.24.2. Analyzing design hierarchy..
+Top module:  \riscv_single_cycle
+Used module:     \ALU_unit
+Used module:     \ALU_Control
+Used module:     \mux1
+Used module:     \Adder
+Used module:     \Control_unit
+Used module:     \data_memory
+Used module:     \ImmGen
+Used module:     \Instruction_memory
+Used module:     \mux2
+Used module:     \ProgramCounter
+Used module:     \PCplus4
+Used module:     \Reg_file
+Used module:     \mux3
+Removed 0 unused modules.
+
+7.25. Printing statistics.
+
+=== ALU_Control ===
+
+   Number of wires:                 49
+   Number of wire bits:             55
+   Number of public wires:           4
+   Number of public wire bits:      10
+   Number of ports:                  4
+   Number of port bits:             10
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 48
+     $_ANDNOT_                      16
+     $_NAND_                         2
+     $_NOR_                          3
+     $_NOT_                          1
+     $_ORNOT_                        5
+     $_OR_                          21
+
+=== ALU_unit ===
+
+   Number of wires:                914
+   Number of wire bits:           1010
+   Number of public wires:           5
+   Number of public wire bits:     101
+   Number of ports:                  5
+   Number of port bits:            101
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                942
+     $_ANDNOT_                     378
+     $_AND_                         42
+     $_MUX_                         31
+     $_NAND_                        30
+     $_NOR_                         29
+     $_NOT_                         45
+     $_ORNOT_                       71
+     $_OR_                         190
+     $_XNOR_                        49
+     $_XOR_                         77
+
+=== Adder ===
+
+   Number of wires:                191
+   Number of wire bits:            284
+   Number of public wires:           3
+   Number of public wire bits:      96
+   Number of ports:                  3
+   Number of port bits:             96
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                220
+     $_ANDNOT_                      47
+     $_AND_                         13
+     $_NAND_                        18
+     $_NOR_                         28
+     $_ORNOT_                        8
+     $_OR_                          43
+     $_XNOR_                        34
+     $_XOR_                         29
+
+=== Control_unit ===
+
+   Number of wires:                 34
+   Number of wire bits:             41
+   Number of public wires:           8
+   Number of public wire bits:      15
+   Number of ports:                  8
+   Number of port bits:             15
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 33
+     $_ANDNOT_                      10
+     $_AND_                          3
+     $_NAND_                         1
+     $_NOR_                          1
+     $_ORNOT_                        4
+     $_OR_                          14
+
+=== ImmGen ===
+
+   Number of wires:                136
+   Number of wire bits:            204
+   Number of public wires:           3
+   Number of public wire bits:      71
+   Number of ports:                  3
+   Number of port bits:             71
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                154
+     $_ANDNOT_                     101
+     $_AND_                          4
+     $_NAND_                         3
+     $_ORNOT_                       19
+     $_OR_                          27
+
+=== Instruction_memory ===
+
+   Number of wires:                  9
+   Number of wire bits:             71
+   Number of public wires:           4
+   Number of public wire bits:      66
+   Number of ports:                  4
+   Number of port bits:             66
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 16
+     $_ANDNOT_                       6
+     $_AND_                          1
+     $_MUX_                          3
+     $_NOR_                          1
+     $_NOT_                          2
+     $_OR_                           1
+     $_XNOR_                         2
+
+=== PCplus4 ===
+
+   Number of wires:                 51
+   Number of wire bits:            113
+   Number of public wires:           2
+   Number of public wire bits:      64
+   Number of ports:                  2
+   Number of port bits:             64
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 79
+     $_ANDNOT_                      14
+     $_NAND_                        14
+     $_NOT_                          1
+     $_OR_                          21
+     $_XNOR_                        14
+     $_XOR_                         15
+
+=== ProgramCounter ===
+
+   Number of wires:                  4
+   Number of wire bits:             66
+   Number of public wires:           4
+   Number of public wire bits:      66
+   Number of ports:                  4
+   Number of port bits:             66
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 32
+     $_DFF_PN0_                     32
+
+=== Reg_file ===
+
+   Number of wires:               4166
+   Number of wire bits:           5263
+   Number of public wires:          41
+   Number of public wire bits:    1138
+   Number of ports:                  9
+   Number of port bits:            114
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               5181
+     $_ANDNOT_                    2271
+     $_AND_                          2
+     $_DFFE_PN0P_                  992
+     $_MUX_                         64
+     $_NAND_                        14
+     $_NOT_                         65
+     $_ORNOT_                       12
+     $_OR_                        1761
+
+=== data_memory ===
+
+   Number of wires:               2243
+   Number of wire bits:           4320
+   Number of public wires:          70
+   Number of public wire bits:    2147
+   Number of ports:                  6
+   Number of port bits:             99
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               4253
+     $_ANDNOT_                      96
+     $_AND_                          1
+     $_DFFE_PP_                   2048
+     $_MUX_                       2016
+     $_NAND_                         2
+     $_NOR_                          1
+     $_NOT_                          2
+     $_ORNOT_                        5
+     $_OR_                          82
+
+=== mux1 ===
+
+   Number of wires:                  4
+   Number of wire bits:             97
+   Number of public wires:           4
+   Number of public wire bits:      97
+   Number of ports:                  4
+   Number of port bits:             97
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 32
+     $_MUX_                         32
+
+=== mux2 ===
+
+   Number of wires:                  4
+   Number of wire bits:             97
+   Number of public wires:           4
+   Number of public wire bits:      97
+   Number of ports:                  4
+   Number of port bits:             97
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 32
+     $_MUX_                         32
+
+=== mux3 ===
+
+   Number of wires:                  4
+   Number of wire bits:             97
+   Number of public wires:           4
+   Number of public wire bits:      97
+   Number of ports:                  4
+   Number of port bits:             97
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 32
+     $_MUX_                         32
+
+=== riscv_single_cycle ===
+
+   Number of wires:                308
+   Number of wire bits:            797
+   Number of public wires:          33
+   Number of public wire bits:     522
+   Number of ports:                  6
+   Number of port bits:            130
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                322
+     $_ANDNOT_                      54
+     $_AND_                         13
+     $_MUX_                         34
+     $_NAND_                        21
+     $_NOR_                         30
+     $_NOT_                          3
+     $_ORNOT_                       12
+     $_OR_                          79
+     $_XNOR_                        34
+     $_XOR_                         28
+     ALU_Control                     1
+     ALU_unit                        1
+     Adder                           1
+     Control_unit                    1
+     ImmGen                          1
+     Instruction_memory              1
+     PCplus4                         1
+     ProgramCounter                  1
+     Reg_file                        1
+     data_memory                     1
+     mux1                            2
+     mux2                            1
+     mux3                            1
+
+=== design hierarchy ===
+
+   riscv_single_cycle                1
+     ALU_Control                     1
+     ALU_unit                        1
+     Adder                           1
+     Control_unit                    1
+     ImmGen                          1
+     Instruction_memory              1
+     PCplus4                         1
+     ProgramCounter                  1
+     Reg_file                        1
+     data_memory                     1
+     mux1                            2
+     mux2                            1
+     mux3                            1
+
+   Number of wires:               8121
+   Number of wire bits:          12612
+   Number of public wires:         193
+   Number of public wire bits:    4684
+   Number of ports:                 70
+   Number of port bits:           1220
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              11394
+     $_ANDNOT_                    2993
+     $_AND_                         79
+     $_DFFE_PN0P_                  992
+     $_DFFE_PP_                   2048
+     $_DFF_PN0_                     32
+     $_MUX_                       2276
+     $_NAND_                       105
+     $_NOR_                         93
+     $_NOT_                        119
+     $_ORNOT_                      136
+     $_OR_                        2239
+     $_XNOR_                       133
+     $_XOR_                        149
+
+7.26. Executing CHECK pass (checking for obvious problems).
+Checking module ALU_Control...
+Checking module ALU_unit...
+Checking module Adder...
+Checking module Control_unit...
+Checking module ImmGen...
+Checking module Instruction_memory...
+Checking module PCplus4...
+Checking module ProgramCounter...
+Checking module Reg_file...
+Checking module data_memory...
+Checking module mux1...
+Checking module mux2...
+Checking module mux3...
+Checking module riscv_single_cycle...
+Found and reported 0 problems.
+
+8. Executing CHECK pass (checking for obvious problems).
+Checking module ALU_Control...
+Checking module ALU_unit...
+Checking module Adder...
+Checking module Control_unit...
+Checking module ImmGen...
+Checking module Instruction_memory...
+Checking module PCplus4...
+Checking module ProgramCounter...
+Checking module Reg_file...
+Checking module data_memory...
+Checking module mux1...
+Checking module mux2...
+Checking module mux3...
+Checking module riscv_single_cycle...
+Found and reported 0 problems.
+
+9. Printing statistics.
+
+=== ALU_Control ===
+
+   Number of wires:                 49
+   Number of wire bits:             55
+   Number of public wires:           4
+   Number of public wire bits:      10
+   Number of ports:                  4
+   Number of port bits:             10
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 48
+     $_ANDNOT_                      16
+     $_NAND_                         2
+     $_NOR_                          3
+     $_NOT_                          1
+     $_ORNOT_                        5
+     $_OR_                          21
+
+=== ALU_unit ===
+
+   Number of wires:                914
+   Number of wire bits:           1010
+   Number of public wires:           5
+   Number of public wire bits:     101
+   Number of ports:                  5
+   Number of port bits:            101
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                942
+     $_ANDNOT_                     378
+     $_AND_                         42
+     $_MUX_                         31
+     $_NAND_                        30
+     $_NOR_                         29
+     $_NOT_                         45
+     $_ORNOT_                       71
+     $_OR_                         190
+     $_XNOR_                        49
+     $_XOR_                         77
+
+=== Adder ===
+
+   Number of wires:                191
+   Number of wire bits:            284
+   Number of public wires:           3
+   Number of public wire bits:      96
+   Number of ports:                  3
+   Number of port bits:             96
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                220
+     $_ANDNOT_                      47
+     $_AND_                         13
+     $_NAND_                        18
+     $_NOR_                         28
+     $_ORNOT_                        8
+     $_OR_                          43
+     $_XNOR_                        34
+     $_XOR_                         29
+
+=== Control_unit ===
+
+   Number of wires:                 34
+   Number of wire bits:             41
+   Number of public wires:           8
+   Number of public wire bits:      15
+   Number of ports:                  8
+   Number of port bits:             15
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 33
+     $_ANDNOT_                      10
+     $_AND_                          3
+     $_NAND_                         1
+     $_NOR_                          1
+     $_ORNOT_                        4
+     $_OR_                          14
+
+=== ImmGen ===
+
+   Number of wires:                136
+   Number of wire bits:            204
+   Number of public wires:           3
+   Number of public wire bits:      71
+   Number of ports:                  3
+   Number of port bits:             71
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                154
+     $_ANDNOT_                     101
+     $_AND_                          4
+     $_NAND_                         3
+     $_ORNOT_                       19
+     $_OR_                          27
+
+=== Instruction_memory ===
+
+   Number of wires:                  9
+   Number of wire bits:             71
+   Number of public wires:           4
+   Number of public wire bits:      66
+   Number of ports:                  4
+   Number of port bits:             66
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 16
+     $_ANDNOT_                       6
+     $_AND_                          1
+     $_MUX_                          3
+     $_NOR_                          1
+     $_NOT_                          2
+     $_OR_                           1
+     $_XNOR_                         2
+
+=== PCplus4 ===
+
+   Number of wires:                 51
+   Number of wire bits:            113
+   Number of public wires:           2
+   Number of public wire bits:      64
+   Number of ports:                  2
+   Number of port bits:             64
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 79
+     $_ANDNOT_                      14
+     $_NAND_                        14
+     $_NOT_                          1
+     $_OR_                          21
+     $_XNOR_                        14
+     $_XOR_                         15
+
+=== ProgramCounter ===
+
+   Number of wires:                  4
+   Number of wire bits:             66
+   Number of public wires:           4
+   Number of public wire bits:      66
+   Number of ports:                  4
+   Number of port bits:             66
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 32
+     $_DFF_PN0_                     32
+
+=== Reg_file ===
+
+   Number of wires:               4166
+   Number of wire bits:           5263
+   Number of public wires:          41
+   Number of public wire bits:    1138
+   Number of ports:                  9
+   Number of port bits:            114
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               5181
+     $_ANDNOT_                    2271
+     $_AND_                          2
+     $_DFFE_PN0P_                  992
+     $_MUX_                         64
+     $_NAND_                        14
+     $_NOT_                         65
+     $_ORNOT_                       12
+     $_OR_                        1761
+
+=== data_memory ===
+
+   Number of wires:               2243
+   Number of wire bits:           4320
+   Number of public wires:          70
+   Number of public wire bits:    2147
+   Number of ports:                  6
+   Number of port bits:             99
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               4253
+     $_ANDNOT_                      96
+     $_AND_                          1
+     $_DFFE_PP_                   2048
+     $_MUX_                       2016
+     $_NAND_                         2
+     $_NOR_                          1
+     $_NOT_                          2
+     $_ORNOT_                        5
+     $_OR_                          82
+
+=== mux1 ===
+
+   Number of wires:                  4
+   Number of wire bits:             97
+   Number of public wires:           4
+   Number of public wire bits:      97
+   Number of ports:                  4
+   Number of port bits:             97
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 32
+     $_MUX_                         32
+
+=== mux2 ===
+
+   Number of wires:                  4
+   Number of wire bits:             97
+   Number of public wires:           4
+   Number of public wire bits:      97
+   Number of ports:                  4
+   Number of port bits:             97
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 32
+     $_MUX_                         32
+
+=== mux3 ===
+
+   Number of wires:                  4
+   Number of wire bits:             97
+   Number of public wires:           4
+   Number of public wire bits:      97
+   Number of ports:                  4
+   Number of port bits:             97
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 32
+     $_MUX_                         32
+
+=== riscv_single_cycle ===
+
+   Number of wires:                308
+   Number of wire bits:            797
+   Number of public wires:          33
+   Number of public wire bits:     522
+   Number of ports:                  6
+   Number of port bits:            130
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                322
+     $_ANDNOT_                      54
+     $_AND_                         13
+     $_MUX_                         34
+     $_NAND_                        21
+     $_NOR_                         30
+     $_NOT_                          3
+     $_ORNOT_                       12
+     $_OR_                          79
+     $_XNOR_                        34
+     $_XOR_                         28
+     ALU_Control                     1
+     ALU_unit                        1
+     Adder                           1
+     Control_unit                    1
+     ImmGen                          1
+     Instruction_memory              1
+     PCplus4                         1
+     ProgramCounter                  1
+     Reg_file                        1
+     data_memory                     1
+     mux1                            2
+     mux2                            1
+     mux3                            1
+
+=== design hierarchy ===
+
+   riscv_single_cycle                1
+     ALU_Control                     1
+     ALU_unit                        1
+     Adder                           1
+     Control_unit                    1
+     ImmGen                          1
+     Instruction_memory              1
+     PCplus4                         1
+     ProgramCounter                  1
+     Reg_file                        1
+     data_memory                     1
+     mux1                            2
+     mux2                            1
+     mux3                            1
+
+   Number of wires:               8121
+   Number of wire bits:          12612
+   Number of public wires:         193
+   Number of public wire bits:    4684
+   Number of ports:                 70
+   Number of port bits:           1220
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              11394
+     $_ANDNOT_                    2993
+     $_AND_                         79
+     $_DFFE_PN0P_                  992
+     $_DFFE_PP_                   2048
+     $_DFF_PN0_                     32
+     $_MUX_                       2276
+     $_NAND_                       105
+     $_NOR_                         93
+     $_NOT_                        119
+     $_ORNOT_                      136
+     $_OR_                        2239
+     $_XNOR_                       133
+     $_XOR_                        149
+
+Warnings: 1 unique messages, 1 total
+End of script. Logfile hash: a4a2551058, CPU: user 1.19s system 0.03s, MEM: 42.60 MB peak
+Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+Time spent: 30% 1x abc (0 sec), 15% 28x opt_expr (0 sec), ...
